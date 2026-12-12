@@ -1,0 +1,30 @@
+{
+  "name": "arm_chain",
+  "root": "design:arm_chain",
+  "gap": "A serial robot arm of any number of joints, written once as a loop, to see how the application scales to 400 degrees of freedom.",
+  "budget_usd": null,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "joints_400": {
+      "set": {
+        ".dof": 400
+      },
+      "swap": {},
+      "pose": {},
+      "place": {}
+    },
+    "joints_6": {
+      "set": {},
+      "swap": {},
+      "pose": {},
+      "place": {}
+    }
+  },
+  "offers": {},
+  "settings": {}
+}

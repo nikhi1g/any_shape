@@ -1,0 +1,8 @@
+Any Shape
+Copyright 2026 the Any Shape authors
+
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+The packages that Any Shape needs, and that the released app carries, keep their own licences. They are
+listed in docs/licences.md, in the app under Contents/Resources/licences/.
+three.js, in anyshape/app/ui/vendor/three/, is MIT licensed; its licence is beside it.

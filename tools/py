@@ -1,0 +1,6 @@
+#!/bin/sh
+# The project's Python, importing the code of the checkout it is run from (a worktree or main).
+# Usage: tools/py -m pytest tests/test_x.py   |   tools/py -m anyshape tree   |   tools/py script.py
+top=$(git rev-parse --show-toplevel 2>/dev/null) || top=$(cd "$(dirname "$0")/.." && pwd)
+main=$(git -C "$top" worktree list --porcelain | awk '/^worktree /{print substr($0, 10); exit}')
+exec env PYTHONPATH="$top${PYTHONPATH:+:$PYTHONPATH}" PYTHONDONTWRITEBYTECODE=1 "$main/.venv/bin/python" "$@"

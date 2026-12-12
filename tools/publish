@@ -1,0 +1,185 @@
+#!/bin/sh
+''''exec "$(dirname "$0")/py" "$0" "$@" # '''
+# Write what would be public into DIR, as one commit per release. It pushes nothing.
+#
+#     tools/publish DIR [TAG] [--repo OWNER/NAME] [--email ADDRESS]     default: the newest vX.Y.Z tag
+#
+# The files come from TAG through the allow-list below, never from the working tree, into .scratch/publish/.
+# A gate then reads every one of them, and the release's app and zip when dist/release/ holds them. It
+# asks the system for this computer's and its user's names, so none is written here. Only a tree that
+# passes becomes a commit in DIR, a repository of its own: its history holds releases and nothing else.
+import argparse
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC = [  # what is public; everything else stays here
+    ".github/", ".gitignore", "CHANGELOG.md", "LICENSE", "NOTICE", "README.md", "anyshape/", "docs/design.md",
+    "docs/distribution.md", "docs/guide.md", "docs/img/", "docs/licences.md", "docs/security.md", "docs/sourcing.md",
+    "docs/tools/", "docs/tour.md", "docs/tutorial_agent.md", "docs/tutorial_hand.md", "examples/", "macos/",
+    "pyproject.toml", "skill/", "tests/", "tools/",
+]
+PRIVATE = re.compile(r"(^|/)(out|\.anyshape)/|^tools/mail$|^examples/[^/]+/report\.md$|^docs/img/ux_")  # inside the above
+MOVED = {"public/AGENTS.md": "AGENTS.md", "public/CONTRIBUTING.md": "CONTRIBUTING.md"}
+REPO = "nikhi1g/any_shape"  # as README.md and public/ write it; --repo puts in another
+ADDRESS = re.compile(rb"[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
+EXAMPLE = re.compile(rb"@(.+\.)?(example\.(com|org|net)|users\.noreply\.github\.com|.*\.(example|invalid|test))$", re.I)
+PICTURE = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff"}
+LINK = re.compile(r"""\]\(([^)\s]+)[^)]*\)|(?:href|src)="([^"]+)\"""")
+
+
+def die(msg: str) -> None:
+    sys.exit(f"publish: {msg}")
+
+
+def out(*cmd, ok=False, **kw) -> str:
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    if r.returncode and not ok:
+        die(f"{' '.join(map(str, cmd))[:200]} failed ({r.returncode})\n{(r.stderr or r.stdout)[-2000:]}")
+    return r.stdout.strip()
+
+
+def secrets() -> dict[str, re.Pattern]:
+    """What names this computer and its user, read from the system now: what it is -> how it looks."""
+    def word(values) -> re.Pattern | None:
+        values = sorted({re.escape(v) for v in values if v and len(v) > 2}, key=len, reverse=True)
+        return re.compile(rb"(?<![A-Za-z0-9])(" + "|".join(values).encode() + rb")(?![A-Za-z0-9])", re.I) if values else None
+
+    hosts = {out("hostname", ok=True), *(out("scutil", "--get", k, ok=True) for k in ("ComputerName", "LocalHostName", "HostName"))}
+    hosts |= {h.removesuffix(".local") for h in hosts}
+    mails = {*out("git", "-C", ROOT, "log", "--all", "--format=%ae%n%ce").split(), out("git", "config", "user.email", ok=True)}
+    found = {
+        "the home folder": word([str(Path.home())]), "the user name": word([out("id", "-un")]),
+        "the user's full name": word([out("id", "-F", ok=True)]),
+        "the computer's name": word(hosts - {"localhost", "Mac", "mac"}),
+        "the author's address": word(m for m in mails if not EXAMPLE.search(m.encode())),
+    }
+    return {k: v for k, v in found.items() if v}
+
+
+def picture_text(path: Path) -> bytes:
+    """What a picture carries beside its pixels, unpacked."""
+    from PIL import Image
+    with Image.open(path) as im:
+        im.load()
+        return repr((im.info, dict(im.getexif()), dict(im.getexif().get_ifd(0x8825)))).encode()
+
+
+def gate(tree: Path, marks: dict, addresses=lambda rel: True) -> list[str]:
+    """What must not leave this computer, as lines that name the file and the kind, never the value."""
+    bad = []
+    for p in sorted(tree.rglob("*")):
+        rel = str(p.relative_to(tree))
+        data = rel.encode() + b"\n"
+        if p.is_symlink():
+            data += os.readlink(p).encode()
+        elif p.is_file():
+            data += p.read_bytes()
+            if p.suffix.lower() in PICTURE:
+                try:
+                    data += picture_text(p)
+                except (OSError, SyntaxError, ValueError):
+                    bad.append(f"{rel}: a picture that cannot be read")
+        bad += [f"{rel}: {what}" for what, rx in marks.items() if rx.search(data)]
+        if addresses(rel) and any(not EXAMPLE.search(m) for m in ADDRESS.findall(data)):
+            bad.append(f"{rel}: an address that is no example")
+    return bad
+
+
+def broken_links(tree: Path) -> list[str]:
+    bad = []
+    for p in sorted(tree.rglob("*.md")):
+        if p.name.endswith("_src.md"):
+            continue  # a source: its links are those of the page written from it
+        for m in LINK.finditer(re.sub(r"(?s)```.*?```|`[^`\n]*`", "", p.read_text())):
+            to = (m[1] or m[2]).split("#")[0]
+            if to and not re.match(r"[a-z]+:", to) and not (p.parent / to).exists():
+                bad.append(f"{p.relative_to(tree)}: links to {to}, which is not public")
+    return bad
+
+
+def export(commit: str, tree: Path, repo: str, version: str, notarized: bool) -> None:
+    names = out("git", "-C", ROOT, "ls-tree", "-r", "--name-only", commit).splitlines()
+    for name in names:
+        to = MOVED.get(name)
+        if not to:
+            if not any(name == a or a.endswith("/") and name.startswith(a) for a in PUBLIC) or PRIVATE.search(name):
+                continue
+            to = name
+        dst = tree / to
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        data = subprocess.run(["git", "-C", ROOT, "show", f"{commit}:{name}"], capture_output=True, check=True).stdout
+        if to in ("README.md", "AGENTS.md"):  # the pages that say how to install this very release
+            data = data.replace(REPO.encode(), repo.encode()).replace(b"X.Y.Z", version.encode())
+            data = re.sub(rb"(?s)<!-- until notarized -->\n(.*?)<!-- end -->\n", b"" if notarized else rb"\1", data)
+        dst.write_bytes(data)
+        if out("git", "-C", ROOT, "ls-tree", commit, "--", name).startswith("100755"):
+            dst.chmod(0o755)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="tools/publish", description="Write the public tree as a commit in DIR; push nothing")
+    ap.add_argument("dir", type=Path, metavar="DIR")
+    ap.add_argument("tag", nargs="?", metavar="TAG")
+    ap.add_argument("--repo", default=REPO, metavar="OWNER/NAME")
+    ap.add_argument("--email", metavar="ADDRESS", help="the author's no-reply address at the hosting service")
+    o = ap.parse_args()
+    tags = out("git", "-C", ROOT, "tag", "-l", "v[0-9]*", "--sort=-v:refname").split()
+    tag = o.tag or (tags[0] if tags else die("no vX.Y.Z tag: make a release first (tools/release)"))
+    commit = out("git", "-C", ROOT, "rev-parse", "--verify", f"{tag}^{{commit}}")
+    owner = o.repo.split("/")[0]
+    email = o.email or f"{owner}@users.noreply.github.com"
+    if not EXAMPLE.search(email.encode()):
+        die("the author's address must be a no-reply address")
+    stage = ROOT / ".scratch" / "publish" / f"{time.strftime('%Y%m%d-%H%M%S')}-{commit[:7]}"
+    tree = stage / "tree"
+    tree.mkdir(parents=True)
+    app = ROOT / "dist" / "release" / tag.removeprefix("v") / "AnyShape.app"
+    stapled = app.is_dir() and subprocess.run(["xcrun", "stapler", "validate", app], capture_output=True).returncode == 0
+    export(commit, tree, o.repo, tag.removeprefix("v"), stapled)
+
+    marks = secrets()
+    # the texts of other projects' licences name their own authors' addresses
+    bad = gate(tree, marks, lambda rel: not rel.startswith("macos/licences/")) + broken_links(tree)
+    if not (tree / "LICENSE").is_file():
+        bad.append("LICENSE: missing; the user chooses it")
+    if tag not in tags:
+        bad.append(f"{tag}: not a release tag, so this is a trial")
+    if app.is_dir():
+        signed = subprocess.run(["codesign", "-dvv", app], capture_output=True, text=True).stderr
+        named = "Authority=" in signed  # the holder's name is in the certificate, as the user decided
+        inside = {k: v for k, v in marks.items() if not (named and k == "the user's full name")}
+        own = ("Contents/Resources/app/", "Contents/MacOS/", "Contents/Info.plist")
+        # the authors of the packages inside publish their own addresses
+        bad += [f"AnyShape.app/{b}" for b in gate(app, inside, lambda rel: rel.startswith(own))]
+    files = sum(p.is_file() for p in tree.rglob("*"))
+    print(f"tree {tree} files={files} mb={sum(p.stat().st_size for p in tree.rglob('*') if p.is_file()) / 1e6:.1f} "
+          f"app={'read' if app.is_dir() else 'none built for this tag'}")
+    if bad:
+        print("\n".join(bad))
+        die(f"refused: {len(bad)} findings; nothing was committed")
+
+    if not (o.dir / ".git").exists():
+        if o.dir.exists() and any(o.dir.iterdir()):
+            die(f"{o.dir} holds files and is no repository")
+        out("git", "init", "-q", "-b", "main", o.dir)
+    git = ("git", "-C", o.dir, "-c", f"user.name={owner}", "-c", f"user.email={email}", "-c", "commit.gpgsign=false",
+           "-c", "core.hooksPath=/dev/null")
+    if out(*git, "status", "--porcelain"):
+        die(f"{o.dir} has changes of its own")
+    if out(*git, "tag", "-l", tag):
+        die(f"{o.dir} has {tag} already")
+    out(*git, f"--work-tree={tree}", "add", "-A", ".", cwd=tree)
+    out(*git, "commit", "-q", "-m", f"Any Shape {tag.removeprefix('v')}")
+    out(*git, "reset", "-q", "--hard")  # DIR's files follow its new commit; it was clean above
+    out(*git, "tag", "-a", tag, "-m", f"Any Shape {tag.removeprefix('v')}")
+    print(f"committed {tag} in {o.dir}: {out(*git, 'log', '-1', '--format=%h %an')} files={files}. Nothing was pushed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

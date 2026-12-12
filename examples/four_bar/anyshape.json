@@ -1,0 +1,15 @@
+{
+  "name": "four_bar",
+  "root": "design:four_bar",
+  "gap": "A crank-rocker linkage on a bench plate: a small gearmotor turns the crank, and the rocker swings to and fro through at least 50 degrees; the loop is closed in the simulator.",
+  "budget_usd": 100.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {},
+  "settings": {"sim": {"base": "fixed"}}
+}

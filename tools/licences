@@ -1,0 +1,464 @@
+#!/bin/sh
+''''exec "$(dirname "$0")/py" "$0" "$@" # '''
+# (The line above makes the shell run this file with the project's Python, which reads it as a string.)
+# Regenerate the tables of docs/licences.md from what is installed in the project's .venv:
+#
+#     tools/licences            rewrite the part of docs/licences.md between its two markers
+#     tools/licences --check    exit 1 when that part is out of date (the date line is ignored)
+#     tools/licences --print    print it
+#
+# Licences come from the package metadata (importlib.metadata) and the licence files the wheels
+# ship; vendored files from their headers; outside programs from a licence text in their install
+# when there is one, else from the project's page (marked "upstream, not read here").
+# Pure Python: it loads no geometry kernel, so it runs without tools/slot.
+import ast
+import datetime
+import io
+import mmap
+import re
+import sys
+import sysconfig
+import tomllib
+from importlib import metadata as md
+from pathlib import Path
+
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+
+ROOT = Path(__file__).resolve().parent.parent
+DOC = ROOT / "docs" / "licences.md"
+BEGIN, END = "<!-- tools/licences: begin -->", "<!-- tools/licences: end -->"
+LICENCE_FILE = re.compile(r"(LICEN[CS]E|COPYING|NOTICE)", re.I)
+
+# Native libraries known to carry a copyleft licence, or a choice that includes one. `proof` is a
+# pattern looked for in the licence files the same wheel ships; found, the row says where it was read.
+NATIVE = [
+    (r"^libTK", "Open CASCADE Technology", "LGPL-2.1 with the OCCT exception", None,
+     "https://dev.opencascade.org/resources/licensing"),
+    (r"^libgmsh", "Gmsh", "GPL-2.0-or-later with an exception for Netgen, METIS, OCCT, ParaView",
+     r"GNU General Public License\s+\(GPL\), Version 2 or later", "https://gmsh.info/#Licensing"),
+    (r"^libgfortran|^libgcc_s", "GCC runtime", "GPL-3.0-or-later WITH GCC-exception-3.1",
+     r"GPL-3\.0-or-later WITH GCC-exception-3\.1", "https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html"),
+    (r"^libquadmath", "GCC libquadmath", "LGPL-2.1-or-later", r"libquadmath.*LGPL",
+     "https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=libquadmath/COPYING.LIB"),
+    (r"^libfreeimage", "FreeImage", "GPL-2.0, GPL-3.0 or FreeImage Public License 1.0, at the user's choice", None,
+     "https://freeimage.sourceforge.io/license.html"),
+    (r"^libraw", "LibRaw", "LGPL-2.1 or CDDL-1.0, at the user's choice", None, "https://www.libraw.org/about"),
+    (r"^lib(vtk)?freetype", "FreeType", "FreeType License or GPL-2.0, at the user's choice", None,
+     "https://freetype.org/license.html"),
+    (r"^libvtkgl2ps", "GL2PS", "LGPL-2.0-or-later or the GL2PS licence, at the user's choice", None,
+     "https://geuz.org/gl2ps/"),
+]
+
+# Outside programs, by their name in `doctor`: licence, where to read it ("app": in the macOS app bundle;
+# "prefix": under the install prefix of the resolved executable, as Homebrew lays it out), the pattern
+# that proves it there, the project's page, and what Any Shape does with the program today.
+PROGRAMS = {
+    "prusaslicer": ("AGPL-3.0", ("app", "Contents/Resources/localization/PrusaSlicer.pot"),
+                    r"GNU Affero General Public License, version 3", "https://github.com/prusa3d/PrusaSlicer/blob/master/LICENSE",
+                    "separate program: `fab/printing.py` runs it on an STL file and reads the G-code back (`print`)"),
+    "orcaslicer": ("AGPL-3.0", None, None, "https://github.com/SoftFever/OrcaSlicer/blob/main/LICENSE.txt",
+                   "none: `doctor` reports it, nothing runs it"),
+    "gmsh": ("GPL-2.0-or-later with an exception", ("prefix", "share/doc/gmsh/LICENSE.txt"),
+             r"GNU General Public License\s+\(GPL\), Version 2 or later", "https://gmsh.info/#Licensing",
+             "none as a program: `doctor` reports it; meshing runs in process (package `gmsh`)"),
+    "swiftc": ("Apache-2.0 (Swift); the command line tools under Apple's licence", None, None,
+               "https://www.swift.org/legal/license.html",
+               "separate program: `commands/open.py` runs `macos/build.sh` on the user's Mac; the app links AppKit and WebKit from macOS"),
+    "chrome": ("proprietary (Google Chrome Terms of Service)", None, None, "https://www.google.com/chrome/terms/",
+               "separate program: `app/ui/view/dev/chrome.py`, screenshots and window tests in development"),
+    "kicad-cli": ("GPL-3.0-or-later", None, None, "https://www.kicad.org/about/licenses/",
+                  "none: `doctor` reports it, nothing runs it"),
+    "openscad": ("GPL-2.0-or-later", None, None, "https://github.com/openscad/openscad/blob/master/COPYING",
+                 "none: `doctor` reports it, nothing runs it"),
+    "blender": ("GPL-3.0-or-later", ("app", "Contents/Resources/text/license/license.md"), r"GPL 3\.0 or later",
+                "https://www.blender.org/about/license/", "none: `doctor` reports it, nothing runs it"),
+}
+
+# Fonts named by the code, and how each reaches a person.
+FONTS_NAMED = [
+    ("window (`app/ui/core/theme.css`)", "system stacks: -apple-system, Helvetica, Arial, ui-monospace, Menlo",
+     "named only; the OS or browser supplies them; nothing shipped"),
+    ("drawing SVG (`draw/writers.py`), wiring SVG (`elec/svg.py`)", "Helvetica, Arial, sans-serif",
+     "named only; the viewer supplies them"),
+    ("drawing and report PDF (`draw/dl.py`, `report/write.py`)", "Helvetica, Helvetica-Bold, Courier",
+     "standard PDF fonts named by reportlab; {pdf}"),
+    ("report HTML (`report/write.py`)", "Helvetica Neue, Helvetica, Arial, Menlo", "named only; the browser supplies them"),
+    ("pictures (`render/engine.py`)", "VTK's built-in 'Arial' face", "drawn into PNG pixels; the font program is inside VTK's library (below)"),
+    ("stress picture (`sim/fea.py`)", "matplotlib's default, DejaVu Sans", "drawn into PNG pixels; the font file ships with matplotlib"),
+]
+
+
+def cell(s) -> str:
+    return " ".join(str(s).replace("\u2014", ",").split()).replace("|", "\\|")
+
+
+def short(s: str, n: int = 150) -> str:
+    s = cell(s)
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
+
+
+def table(head: list[str], rows: list[list]) -> list[str]:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(cell(c) for c in r) + " |" for r in rows]
+
+
+def kind(lic: str) -> str:
+    s = lic.upper()
+    choice = re.search(r"\bOR\b(?!-LATER)|CHOICE", s)
+    if "EXCEPTION-3.1" in s:
+        return "copyleft, runtime exception"
+    if re.search(r"AGPL|AFFERO", s) or (re.search(r"GPL|GENERAL PUBLIC", s) and not re.search(r"LGPL|LESSER|LIBRARY", s)
+                                         and not choice):
+        return "**strong copyleft**"
+    if re.search(r"LGPL|LESSER|MPL|MOZILLA|\bEPL|CDDL|GPL", s):
+        return "choice incl. copyleft" if choice else "**weak copyleft**"
+    if "PROPRIETARY" in s:
+        return "proprietary"
+    if re.search(r"MIT|BSD|APACHE|ISC|PSF|PYTHON SOFTWARE|ZLIB|CC0|HPND|UNLICENSE", s):
+        return "permissive"
+    return "check by hand"
+
+
+def from_text(text: str) -> str | None:
+    t = text[:4000]
+    for pat, name in [(r"GNU AFFERO GENERAL PUBLIC", "AGPL"), (r"GNU LESSER GENERAL PUBLIC", "LGPL"),
+                      (r"GNU GENERAL PUBLIC", "GPL"), (r"Mozilla Public License", "MPL-2.0"),
+                      (r"Apache License\s+Version 2\.0", "Apache-2.0"), (r"Permission is hereby granted, free of charge", "MIT"),
+                      (r"Redistribution and use in source and binary forms", "BSD")]:
+        if re.search(pat, t, re.I):
+            return name
+    return None
+
+
+def licence(d) -> tuple[str, str]:
+    """The licence a distribution declares, and the field it was read from."""
+    m = d.metadata
+    if m.get("License-Expression"):
+        return m["License-Expression"], "License-Expression"
+    lic = (m.get("License") or "").strip()
+    if lic and "\n" not in lic and len(lic) <= 40 and lic.upper() != "UNKNOWN":
+        return lic, "License"
+    cls = [c.split(" :: ")[-1] for c in m.get_all("Classifier") or [] if c.startswith("License ::") and "OSI Approved" != c.split(" :: ")[-1]]
+    if cls:
+        return "; ".join(cls), "classifier"
+    for f in licence_files(d):
+        name = from_text(Path(f.locate()).read_text(errors="replace"))
+        if name:
+            return name, f"text of {f.name}"
+    return (lic.splitlines()[0][:60], "License") if lic else ("not stated", "")
+
+
+def licence_files(d) -> list:
+    return [f for f in d.files or [] if LICENCE_FILE.search(f.name) and f.suffix.lower() in ("", ".txt", ".md", ".rst", ".src")
+            and f.locate().is_file()]
+
+
+def closure(reqs: list[str], skip=()) -> dict[str, set[str]]:
+    seen: dict[str, set[str]] = {}
+
+    def walk(req: Requirement, parent: str, extras: tuple[str, ...]):
+        if req.marker and not any(req.marker.evaluate({"extra": e}) for e in extras or ("",)):
+            return
+        n = canonicalize_name(req.name)
+        if n in skip:
+            return
+        if n in seen:
+            seen[n].add(parent)
+            return
+        seen[n] = {parent}
+        try:
+            d = md.distribution(req.name)
+        except md.PackageNotFoundError:
+            return
+        for r in d.requires or []:
+            walk(Requirement(r), n, tuple(req.extras))
+
+    for r in reqs:
+        walk(Requirement(r), "pyproject", ())
+    return seen
+
+
+def imports() -> dict[str, list[str]]:
+    """Distribution name -> the files of Any Shape that import one of its modules."""
+    owners = md.packages_distributions()
+    out: dict[str, set[str]] = {}
+    for p in sorted((ROOT / "anyshape").rglob("*.py")):
+        try:
+            tree = ast.parse(p.read_text())
+        except SyntaxError:
+            continue
+        for n in ast.walk(tree):
+            mods = [a.name for a in n.names] if isinstance(n, ast.Import) else \
+                [n.module] if isinstance(n, ast.ImportFrom) and n.level == 0 and n.module else []
+            for m in mods:
+                for dist in owners.get(m.split(".")[0], []):
+                    out.setdefault(canonicalize_name(dist), set()).add(str(p.relative_to(ROOT / "anyshape")))
+    out.pop("anyshape", None)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def show(f) -> str:
+    """A file of the environment, short: relative to site-packages, else to the .venv."""
+    p = Path(f.locate()).resolve()
+    for base, label in ((Path(sysconfig.get_paths()["purelib"]).resolve(), ""), (Path(sys.prefix).resolve(), ".venv/")):
+        if p.is_relative_to(base):
+            return label + str(p.relative_to(base))
+    return str(p)
+
+
+def where(files: list[str]) -> str:
+    if not files:
+        return "not directly"
+    return ", ".join(f"`{f}`" for f in files[:2]) + (f" and {len(files) - 2} more" if len(files) > 2 else "")
+
+
+def natives(d) -> list:
+    return [f for f in d.files or [] if (f.name.endswith(".dylib") or (f.suffix == ".so" and ".cpython-" not in f.name)
+                                          or f.suffix == ".dll") and f.locate().is_file()]
+
+
+def copyleft_texts(d) -> list[str]:
+    """Copyleft licence texts inside the licence files a wheel ships, with the section they sit in."""
+    found = []
+    for f in licence_files(d):
+        text = Path(f.locate()).read_text(errors="replace")
+        for pat, name in [(r"GNU AFFERO GENERAL PUBLIC LICENSE", "AGPL"), (r"GNU LESSER GENERAL PUBLIC LICENSE", "LGPL"),
+                          (r"GNU GENERAL PUBLIC LICENSE", "GPL"), (r"Mozilla Public License,? [Vv]ersion 2\.0", "MPL-2.0")]:
+            for m in re.finditer(pat, text):
+                heads = re.findall(r"^#+ (.+)$|^Name: (.+)$", text[:m.start()], re.M)
+                sec = next((a or b for a, b in reversed(heads)), None) if heads else None
+                found.append(f"{name} in {f.name}" + (f" ({sec.strip()})" if sec else ""))
+                break
+    return sorted(set(found))
+
+
+def proof(d, pattern: str | None) -> str | None:
+    if not pattern:
+        return None
+    for f in licence_files(d):
+        if re.search(pattern, Path(f.locate()).read_text(errors="replace"), re.I | re.S):
+            return show(f)
+    return None
+
+
+def t1_notice(head: str) -> str:
+    """The notice of a Type 1 font program, from its clear-text head, and what that head says of its terms."""
+    head = head.replace("\r", "\n")
+    c = re.search(r"/Notice \(([^\n]*?)\) readonly def", head) or \
+        re.search(r"^%+\s*(?:Copyright:\s*)?((?:\(C\) )?Copyright[^\r\n]*)", head, re.M)
+    notes = ["its head names the GNU GPL"] if re.search(r"GNU General Public License", head) else []
+    if "As a special exception" in head:
+        notes.append("its head grants an exception for embedding in documents")
+    notice = re.sub(r"\\([0-7]{3})", lambda m: chr(int(m.group(1), 8)), c.group(1)).strip() if c else "no notice"
+    return "; ".join(notes + [notice])
+
+
+def type1_programs(path: Path) -> list[tuple[str, str]]:
+    """Type 1 font programs compiled into a native library: (font name, notice)."""
+    out = []
+    if path.stat().st_size == 0:  # mmap refuses an empty file
+        return out
+    with open(path, "rb") as fh, mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ) as mm:
+        i = mm.find(b"%!PS-AdobeFont-1.0")
+        while i >= 0:
+            head = mm[i:i + 4000].decode("latin-1")
+            name = re.search(r"/FullName \((.*?)\)|^%!PS-AdobeFont-1\.0: (\S+)", head, re.M)
+            out.append(((name.group(1) or name.group(2)) if name else "unnamed", t1_notice(head)))
+            i = mm.find(b"%!PS-AdobeFont-1.0", i + 1)
+    return out
+
+
+def font_notice(f: Path) -> str:
+    if f.suffix.lower() in (".ttf", ".otf"):
+        try:
+            from fontTools.ttLib import TTFont
+            names = TTFont(f, lazy=True)["name"]
+            for nid in (13, 0):  # licence description, then copyright
+                n = names.getDebugName(nid)
+                if n:
+                    return n
+        except Exception:  # noqa: BLE001  an unreadable font is reported as such
+            return "unreadable"
+    if f.suffix.lower() == ".pfb":
+        return t1_notice(f.read_bytes()[:6000].decode("latin-1"))
+    return "no notice"
+
+
+def pdf_embeds_standard_fonts() -> str:
+    """Write a PDF with the fonts the drawing and report writers name: is a font program embedded,
+    and is any font file read to write it? Measured, with an audit hook on every file opened."""
+    opened = []
+    sys.addaudithook(lambda event, args: opened.append(str(args[0])) if event == "open" and
+                     str(args[0]).lower().endswith((".pfb", ".afm", ".ttf", ".otf")) else None)
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+    from reportlab.pdfgen import canvas
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf)
+    for i, name in enumerate(("Helvetica", "Helvetica-Bold", "Courier")):
+        c.setFont(name, 9)
+        c.drawString(20, 20 + 12 * i, "Any Shape 0123456789")
+        stringWidth("Any Shape", name, 9)
+    c.save()
+    pdf = buf.getvalue()
+    named = all(f"/BaseFont /{n}".encode() in pdf for n in ("Helvetica", "Helvetica-Bold", "Courier"))
+    if not named or b"/FontFile" in pdf:
+        return "embedded, or unclear (measured: check the test PDF by hand)"
+    return ("not embedded (measured: a test PDF names them and holds no /FontFile); font files read to write it: "
+            + (", ".join(Path(o).name for o in opened) or "none"))
+
+
+def program_rows() -> list[list]:
+    sys.path.insert(0, str(ROOT))
+    from anyshape.commands import doctor
+    rows = []
+    for name, commands, bundles, *_ in doctor.PROGRAMS:
+        lic, loc, pat, url, use = PROGRAMS[name]
+        path = doctor.find(commands, bundles)
+        places = []
+        if loc and loc[0] == "app":
+            places = [root / b.split("/Contents/")[0] / loc[1] for root in doctor.APPS for b in bundles]
+        elif loc and path:
+            places = [Path(path).resolve().parents[1] / loc[1]]
+        read = next((f for f in places if f.is_file() and re.search(pat, f.read_text(errors="replace"))), None)
+        rows.append([f"`{name}`", lic, f"read: `{read}`" if read else f"upstream, not read here: {url}",
+                     "yes" if path else "no", use, kind(lic)])
+    return rows
+
+
+def generate() -> str:
+    pp = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    run = closure(pp["project"]["dependencies"])
+    dev = closure(pp["project"].get("optional-dependencies", {}).get("dev", []), skip=set(run))
+    used = imports()
+    direct = {canonicalize_name(Requirement(r).name) for r in pp["project"]["dependencies"]}
+    out = [BEGIN, "",
+           f"Read {datetime.date.today().isoformat()} from the project's `.venv` (Python {sys.version.split()[0]}).",
+           ""]
+
+    def pkg_rows(names: dict[str, set[str]]) -> list[list]:
+        rows = []
+        for n in sorted(names, key=lambda n: (n not in direct, n)):
+            try:
+                d = md.distribution(n)
+            except md.PackageNotFoundError:
+                rows.append([n, "not installed", "", "", "", ""])
+                continue
+            lic, field = licence(d)
+            name = f"**{d.metadata['Name']}**" if n in direct else d.metadata["Name"]
+            rows.append([name, d.version, lic, field, ", ".join(sorted(p for p in names[n])), where(used.get(n, [])), kind(lic)])
+        return rows
+
+    head = ["Package", "Version", "Licence", "Read from", "Required by", "Imported by Any Shape (`anyshape/`)", "Kind"]
+    out += ["### Python packages: `pyproject.toml` and what they pull in",
+            "",
+            "Every one runs inside the Any Shape process when it is loaded. Bold: listed in `pyproject.toml`.", ""]
+    out += table(head, pkg_rows(run)) + [""]
+    out += ["### Python packages: tests only (`dev`), not part of a release", ""]
+    out += table(head, pkg_rows(dev)) + [""]
+    extra = sorted(set(used) - set(run) - set(dev))
+    if extra:
+        out += ["Imported by Any Shape but not reached from `pyproject.toml`: " + ", ".join(f"`{e}` ({where(used[e])})" for e in extra), ""]
+
+    out += ["### Native libraries inside those wheels",
+            "",
+            "Loaded into the Any Shape process with their package. A row per wheel that ships native libraries; "
+            "copyleft libraries are named with their licence.", ""]
+    rows, crows = [], []
+    for n in sorted(run):
+        try:
+            d = md.distribution(n)
+        except md.PackageNotFoundError:
+            continue
+        libs = natives(d)
+        if not libs:
+            continue
+        files = [f.name for f in licence_files(d)]
+        count = f"{len(libs)} (Windows DLLs, not loaded on a Mac)" if all(f.suffix == ".dll" for f in libs) else len(libs)
+        rows.append([d.metadata["Name"], count, ", ".join(files) or "**none**", "; ".join(copyleft_texts(d)) or "none"])
+        seen = set()
+        for f in libs:
+            for pat, lib, lic, prf, url in NATIVE:
+                if re.search(pat, f.name) and lib not in seen:
+                    seen.add(lib)
+                    count = sum(1 for g in libs if re.search(pat, g.name))
+                    read = proof(d, prf)
+                    crows.append([d.metadata["Name"], f"{lib} ({count} {'library' if count == 1 else 'libraries'}, `{f.name}`)",
+                                  lic, f"read: `{read}`" if read else f"upstream, not read here: {url}", kind(lic)])
+    out += table(["Wheel", "Native libraries", "Licence files it ships", "Copyleft texts in them"], rows) + [""]
+    out += table(["Wheel", "Library", "Licence", "Read from", "Kind"], crows) + [""]
+
+    out += ["### Outside programs", "", "Separate programs, run as their own process; none is shipped with Any Shape.", ""]
+    out += table(["Program", "Licence", "Read from", "On this Mac", "What Any Shape does with it", "Kind"], program_rows()) + [""]
+
+    out += ["### Vendored files", ""]
+    vrows = []
+    vendor = ROOT / "anyshape/app/ui/vendor"
+    for f in sorted(p for p in vendor.rglob("*") if p.is_file() and p.suffix in (".js", ".css", ".mjs")):
+        head_text = "".join(f.read_text(errors="replace").splitlines(True)[:30])
+        spdx = re.search(r"SPDX-License-Identifier:\s*(\S+)", head_text)
+        lic_file = next((q / "LICENSE" for q in (f.parent, *f.parents) if (q / "LICENSE").is_file() and vendor in (q, *q.parents)), None)
+        if spdx:
+            lic, src = spdx.group(1), "SPDX header of the file"
+        elif lic_file:
+            lic = from_text(lic_file.read_text()) or lic_file.read_text().splitlines()[0]
+            src = f"no header; `{lic_file.relative_to(ROOT)}`"
+        else:
+            lic, src = "not stated", "no header, no LICENSE"
+        vrows.append([f"`{f.relative_to(ROOT)}`", lic, src, kind(lic)])
+    out += ["Sent by the daemon to the window and run in its web page (WebKit, or the browser).", ""]
+    out += table(["File", "Licence", "Read from", "Kind"], vrows) + [""]
+
+    out += ["### Fonts", ""]
+    own = [p for p in ROOT.joinpath("anyshape").rglob("*") if p.suffix.lower() in (".ttf", ".otf", ".woff", ".woff2", ".pfb")]
+    out += [f"Font files in Any Shape's own tree: {', '.join(str(p.relative_to(ROOT)) for p in own) or 'none'}.", ""]
+    pdf = pdf_embeds_standard_fonts()
+    out += table(["Where", "Fonts named", "How they reach a person"], [[w, f, h.format(pdf=pdf)] for w, f, h in FONTS_NAMED]) + [""]
+    frows = []
+    for n in sorted(run):
+        try:
+            d = md.distribution(n)
+        except md.PackageNotFoundError:
+            continue
+        groups: dict[tuple[str, str, str], set[str]] = {}
+        for f in d.files or []:
+            if f.suffix.lower() in (".ttf", ".otf", ".pfb"):
+                path = Path(f.locate())
+                beside = ", ".join(sorted(q.name for q in path.parent.iterdir() if LICENCE_FILE.search(q.name))) or "none"
+                groups.setdefault((f"`{show(f).rsplit('/', 1)[0]}/`", short(font_notice(path)), beside), set()).add(f.name)
+        for f in natives(d):
+            for name, notice in type1_programs(Path(f.locate())):
+                groups.setdefault((f"compiled into `{f.name}`", short(notice), "none"), set()).add(name)
+        for (where_, notice, beside), names in sorted(groups.items()):
+            names = sorted(names)
+            frows.append([d.metadata["Name"], ", ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else ""),
+                          where_, notice, beside])
+    out += ["Font programs that ship inside the Python packages, grouped by the notice the font itself carries:", ""]
+    out += table(["Package", "Fonts", "Where", "Notice in the font", "Licence files beside them"], frows) + ["", END]
+    return "\n".join(out) + "\n"
+
+
+def main(argv: list[str]) -> int:
+    new = generate()
+    if "--print" in argv:
+        sys.stdout.write(new)
+        return 0
+    text = DOC.read_text() if DOC.exists() else f"{BEGIN}\n{END}\n"
+    a, b = text.find(BEGIN), text.find(END)
+    if a < 0 or b < 0:
+        print(f"licences: {DOC.relative_to(ROOT)} has no {BEGIN} ... {END} block", file=sys.stderr)
+        return 1
+    old = text[a:b + len(END)] + "\n"
+    if "--check" in argv:
+        strip = lambda s: re.sub(r"^Read \d{4}-\d\d-\d\d .*$", "", s, flags=re.M)  # noqa: E731
+        if strip(old) != strip(new):
+            print("licences: docs/licences.md is out of date; run tools/licences", file=sys.stderr)
+            return 1
+        print("licences: docs/licences.md matches what is installed")
+        return 0
+    DOC.write_text(text[:a] + new.rstrip("\n") + text[b + len(END):])
+    print(f"licences: wrote {DOC.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

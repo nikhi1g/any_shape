@@ -1,0 +1,83 @@
+/* GitHub Dark Dimmed. Values from @primer/primitives, dark_dimmed. */
+:root {
+  color-scheme: dark;
+  --bg: #22272e;            /* canvas default */
+  --bg-inset: #1c2128;      /* canvas inset */
+  --bg-overlay: #2d333b;    /* canvas overlay, subtle */
+  --bg-hover: #373e47;
+  --border: #444c56;
+  --border-muted: #373e47;
+  --fg: #adbac7;
+  --fg-strong: #cdd9e5;
+  --fg-muted: #768390;
+  --fg-subtle: #545d68;
+  --accent: #539bf5;
+  --accent-strong: #316dca;
+  --accent-muted: rgba(65, 132, 228, 0.4);
+  --accent-subtle: rgba(65, 132, 228, 0.15);
+  --success: #57ab5a;
+  --attention: #c69026;
+  --severe: #cc6b2c;
+  --danger: #e5534b;
+  --done: #986ee2;
+  --neutral-muted: rgba(99, 110, 123, 0.4);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 6px;
+  --row: 24px;
+}
+
+/* Light, when the window's settings ask for it (shell/native.js). Values from the same source, light. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-inset: #f6f8fa;
+  --bg-overlay: #f6f8fa;
+  --bg-hover: #e6eaef;
+  --border: #d1d9e0;
+  --border-muted: #d1d9e0b3;
+  --fg: #1f2328;
+  --fg-strong: #1f2328;
+  --fg-muted: #59636e;
+  --fg-subtle: #818b98;
+  --accent: #0969da;
+  --accent-strong: #0969da;
+  --accent-muted: #54aeff66;
+  --accent-subtle: #ddf4ff;
+  --success: #1a7f37;
+  --attention: #9a6700;
+  --severe: #bc4c00;
+  --danger: #d1242f;
+  --done: #8250df;
+  --neutral-muted: #818b981f;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 12px/1.4 var(--font); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  background: var(--bg-overlay); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 2px 8px; height: 26px; cursor: pointer; white-space: nowrap;
+}
+button:hover { background: var(--bg-hover); }
+button:disabled { color: var(--fg-subtle); cursor: default; }
+button.on { background: var(--accent-subtle); border-color: var(--accent); color: var(--fg-strong); }
+button.ghost { background: none; border-color: transparent; }
+button.ghost:hover { background: var(--bg-hover); }
+input, select, textarea {
+  background: var(--bg-inset); border: 1px solid var(--border); border-radius: var(--radius); padding: 2px 6px; height: 26px;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -1px; }
+input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--accent); height: 18px; }
+input[type="checkbox"] { height: auto; accent-color: var(--accent); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: var(--mono); font-size: 11px; }
+.muted { color: var(--fg-muted); }
+.error { color: var(--danger); }
+.warn { color: var(--attention); }
+.info { color: var(--accent); }
+.ok { color: var(--success); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }

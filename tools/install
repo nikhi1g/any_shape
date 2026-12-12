@@ -1,0 +1,12 @@
+#!/bin/sh
+# Put the `anyshape` command on your PATH. Run it yourself, once: tools/install [BIN_DIR]
+# It links this checkout's launcher into BIN_DIR (default ~/.local/bin), so any terminal and any
+# agent can run `anyshape`. Remove the link to undo it.
+set -eu
+top=$(cd "$(dirname "$0")/.." && pwd)
+bin=${1:-$HOME/.local/bin}
+[ -x "$top/.venv/bin/anyshape" ] || { echo "install: $top/.venv/bin/anyshape is missing; create the environment first (see README.md)"; exit 1; }
+mkdir -p "$bin"
+ln -sfn "$top/.venv/bin/anyshape" "$bin/anyshape"
+echo "install: $bin/anyshape -> $top/.venv/bin/anyshape"
+case ":$PATH:" in *":$bin:"*) ;; *) echo "install: $bin is not on your PATH; add it in your shell profile";; esac

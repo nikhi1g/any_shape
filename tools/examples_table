@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Build every folder in examples/ headless and print a Markdown table of them.
+
+    tools/py tools/examples_table > examples/README.md
+"""
+import json
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EX = ROOT / "examples"
+
+
+def run(d: Path, *verb: str) -> list[dict]:
+    p = subprocess.run([str(ROOT / "tools/slot"), str(ROOT / "tools/py"), "-m", "anyshape", "-C", str(d),
+                        "--json", "--no-daemon", *verb], capture_output=True, text=True, cwd=ROOT)
+    rows = []
+    for line in p.stdout.splitlines():
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            pass
+    return rows
+
+
+def last(rows: list[dict], kind: str) -> dict:
+    return next((r for r in reversed(rows) if r.get("_") == kind), {})
+
+
+def cell(s) -> str:
+    return " ".join(str(s).split()).replace("|", "\\|")
+
+
+def row(d: Path) -> str:
+    proj = json.loads((d / "anyshape.json").read_text())
+    build = last(run(d, "build"), "build")
+    mass = last(run(d, "measure"), "measure").get("mass_g")
+    tot = last(run(d, "bom"), "total")
+    chk = last(run(d, "check"), "summary")
+    rep = last(run(d, "report", "--no-pdf", "--no-make", "--out", str(ROOT / "out/examples_table" / d.name)), "report")
+    cost = f"${tot['total']:.2f} / ${tot['budget']:.2f}" if tot.get("budget") is not None else (
+        f"${tot['total']:.2f}" if "total" in tot else "?")
+    gaps = rep.get("gaps")
+    return "| " + " | ".join(cell(c) for c in (
+        d.name, proj.get("gap", ""), build.get("parts", "?"),
+        f"{mass:.0f} g" if isinstance(mass, (int, float)) else "?", cost,
+        f"{chk.get('errors', '?')} / {chk.get('warns', '?')}",
+        "?" if gaps is None else ("yes" if gaps else "no"))) + " |"
+
+
+def main() -> int:
+    dirs = sorted(p for p in EX.iterdir() if (p / "anyshape.json").is_file())
+    with ThreadPoolExecutor(4) as pool:
+        rows = list(pool.map(row, dirs))
+    print("# Examples\n")
+    print("Regenerate: `tools/py tools/examples_table > examples/README.md` "
+          "(builds each example headless; report run with `--no-pdf --no-make`).\n")
+    print("| Example | Gap | Parts | Mass | Cost / budget | Check errors / warnings | Report has gaps |")
+    print("|---|---|---|---|---|---|---|")
+    print("\n".join(rows))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

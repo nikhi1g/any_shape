@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "${ANYSHAPE_ALLOW_PUSH:-}" != 1 ]; then
+    echo "Push disabled. Only the user can opt in with ANYSHAPE_ALLOW_PUSH=1." >&2
+    exit 1
+fi

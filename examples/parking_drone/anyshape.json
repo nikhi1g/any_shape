@@ -1,0 +1,248 @@
+{
+  "name": "parking_drone",
+  "root": "design:parking_drone",
+  "gap": "a drone which weighs 250 grams and has a camera on it because the purpose of it is to look at parking lots to see which are available.",
+  "budget_usd": 350.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "guarded": {
+      "set": {
+        ".guards": true,
+        ".reach": 88.0
+      },
+      "swap": {},
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    }
+  },
+  "offers": {
+    "propeller": [
+      {
+        "params": {
+          "dia_in": "4",
+          "pitch_in": "2.4",
+          "blades": "2"
+        },
+        "supplier": "GetFPV",
+        "price": 5.49,
+        "pack": 8,
+        "pn": "Gemfan Hurricane 4024 2-blade 1.5 mm, set of 8",
+        "url": "https://www.getfpv.com/gemfan-hurricane-4024-durable-2-blade-propeller-1-5mm-shaft-set-of-8.html",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "3.16 g a pair (listing)"
+      }
+    ],
+    "fc_20x20": [
+      {
+        "supplier": "BetaFPV",
+        "price": 67.99,
+        "pn": "Toothpick F405 2-4S AIO 20A V4",
+        "url": "https://betafpv.com/products/toothpick-f405-2-4s-aio-brushless-flight-controller-20a-blheli_32-v4",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "5.76 g, 20 A per channel, 25.5 mm whoop pattern, XT30 (listing)",
+        "pack": 1
+      }
+    ],
+    "lipo": [
+      {
+        "params": {
+          "cells": "4",
+          "capacity_mah": "850",
+          "c_rating": "60"
+        },
+        "supplier": "Pyrodrone",
+        "price": 23.99,
+        "pn": "GNB 850mAh 4S 15.2V 60C/120C XT30",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-850mah-4s-15-2v-60c-120c-xt30",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "73 g (listing); stock varies",
+        "pack": 1
+      },
+      {
+        "supplier": "Pyrodrone",
+        "price": 23.99,
+        "pn": "Pyrodrone Graphene 1100mAh 4S 14.8V 75C XT30, SKU F12-8693",
+        "url": "https://pyrodrone.com/products/pyrodrone-graphene-1100mah-4s-14-8v-75c-xt30",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "113 g +- 2, 76 x 24 x 34 mm (product data)",
+        "params": {
+          "cells": "4",
+          "capacity_mah": "1100",
+          "c_rating": "75"
+        },
+        "pack": 1
+      }
+    ],
+    "hglrc_zeus_nano_350mw": [
+      {
+        "supplier": "RaceDayQuads",
+        "price": 22.99,
+        "pn": "HGLRC Zeus Nano 350mW 5.8GHz VTX U.FL",
+        "url": "https://www.racedayquads.com/products/hglrc-zeus-nano-25-350mw-5-8ghz-16x16-20x20-25x25-vtx-u-fl",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "2.4 g, 5 V, 400 mA at 350 mW (listing)",
+        "pack": 1
+      }
+    ],
+    "hglrc_m100_mini": [
+      {
+        "supplier": "HGLRC",
+        "price": 15.99,
+        "pn": "M100 Mini GPS",
+        "url": "https://www.hglrc.com/products/hglrc-m100_mini-gps",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "2.6 g, 18.5 x 18.5 x 7.1 mm (listing); plus shipping",
+        "pack": 1
+      }
+    ],
+    "radiomaster_rp1_v2": [
+      {
+        "supplier": "RadioMaster",
+        "price": 18.99,
+        "pn": "RP1 V2 ExpressLRS 2.4GHz nano receiver",
+        "url": "https://www.radiomasterrc.com/products/rp1-expresslrs-2-4ghz-nano-receiver",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "2.2 g with antenna (listing)",
+        "pack": 1
+      }
+    ],
+    "wire_16awg": [
+      {
+        "supplier": "GetFPV",
+        "price": 4.99,
+        "pn": "Silicone Wire 16awg (1mtr)",
+        "url": "https://www.getfpv.com/silicone-wire-16awg-1mtr.html",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "regular price per metre, as low as 3.74 in quantity (listing)",
+        "pack": 1
+      }
+    ],
+    "wire_22awg": [
+      {
+        "supplier": "Progressive RC",
+        "price": 1.29,
+        "pn": "PRC Silicone Wire 22 AWG",
+        "url": "https://progressiverc.com/products/prc-silicone-wire-22-awg",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "1.29 per unit in a search listing; length per unit not read",
+        "pack": 1
+      }
+    ],
+    "wire_28awg": [
+      {
+        "supplier": "GetFPV",
+        "price": 1.49,
+        "pn": "silicone wire 28 AWG, 1 m",
+        "url": "https://www.getfpv.com/accessories-390/wire.html",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "no listing read for this gauge; 22 AWG sells at 1.29 to 1.49 a unit",
+        "pack": 1
+      }
+    ],
+    "wire_30awg": [
+      {
+        "supplier": "GetFPV",
+        "price": 1.49,
+        "pn": "silicone wire 30 AWG, 1 m",
+        "url": "https://www.getfpv.com/accessories-390/wire.html",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "no listing read for this gauge; 22 AWG sells at 1.29 to 1.49 a unit",
+        "pack": 1
+      }
+    ],
+    "xt30": [
+      {
+        "supplier": "RaceDayQuads",
+        "price": 0.99,
+        "pn": "XT30 connector, male (the pack's side is on the battery)",
+        "url": "https://www.racedayquads.com/products/xt30-connector-male-or-female",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "0.99 each, male or female (listing)",
+        "pack": 1
+      }
+    ],
+    "betafpv_literadio_4_neo": [
+      {
+        "supplier": "BetaFPV",
+        "price": 32.99,
+        "pn": "LiteRadio 4 Neo, Mode 2, SKU 01080017_1",
+        "url": "https://betafpv.com/products/literadio-4-radio-transmitter",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "ExpressLRS 2.4G 25/50/100 mW, built-in 1S 1000 mAh, c. 210 g (listing); replaces the Pocket, 84.49 live at RaceDayQuads",
+        "pack": 1
+      }
+    ],
+    "outrunner_1404": [
+      {
+        "supplier": "RaceDayQuads",
+        "price": 17.99,
+        "pn": "Flywoo NIN V2 Dave_C Edition 1404 2750Kv",
+        "url": "https://racedayquads.com/products/flywoo-nin-v2-dave_c-edition-1404-2750kv-micro-motor",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "product data read 03:55; was 14.99 in an earlier read",
+        "pack": 1
+      }
+    ],
+    "caddx_ant": [
+      {
+        "supplier": "RaceDayQuads",
+        "price": 19.49,
+        "pn": "Caddx Ant Nano 1200TVL 1.8 mm, 4:3",
+        "url": "https://racedayquads.com/products/caddx-ant-1200tvl-nano-fpv-camera-1-8mm-choose-color-aspect-ratio",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "4:3 variants 19.49, 16:9 21.49 (product data)",
+        "pack": 1
+      }
+    ],
+    "eachine_rotg02": [
+      {
+        "supplier": "Racer.lt (Banggood)",
+        "price": 42.9,
+        "pn": "Eachine ROTG02 UVC OTG 5.8G 150CH diversity, item 33470",
+        "url": "https://www.racer.lt/item/eachine-rotg02-uvc-otg-5-8g-150ch-diversity-audio-fpv-receiver-black-with-rhcp-high-gain-antenna-for-android-tablet-smartphone-33470.html",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "39.00 EUR in a search listing, at 1.10 USD per EUR (rate assumed); out of stock at Unmanned Tech Shop (25.99 GBP) and sold out on eBay US the same day",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rate_set": "hobby"
+    },
+    "print": {
+      "fill_factor": 1.0
+    },
+    "printer": {
+      "infill": 100
+    },
+    "elec": {
+      "connectors": false,
+      "fuses": false,
+      "peak_s": 10
+    }
+  }
+}

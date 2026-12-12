@@ -1,0 +1,234 @@
+#!/bin/sh
+''''exec "$(dirname "$0")/py" "$0" "$@" # '''
+# (The line above makes the shell run this file with the project's Python, which reads it as a string.)
+# Build dist/AnyShape.app, the app that carries its own interpreter, packages and code:
+#
+#     tools/bundle [COMMIT] [--to DIR]     default: the newest checkpoint/* tag, else main; dist/
+#
+# The code comes from a clean export of COMMIT, never from the working tree. The packages are the
+# installed distributions that COMMIT's pyproject.toml needs, less LEFT_OUT. The build ends with checks
+# that nothing inside names this checkout or links to anything outside the app and macOS.
+# An app already there moves to .scratch/bundle/, unless it is running: then nothing is replaced.
+# It signs and uploads nothing: tools/release does the first, a person the second (docs/distribution.md).
+import os
+import re
+import shutil
+import subprocess
+import sys
+import sysconfig
+import time
+import tomllib
+from importlib import metadata as md
+from pathlib import Path
+
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+SITE = Path(sysconfig.get_paths()["purelib"])
+LEFT_OUT = {
+    "gmsh": "GPL: cannot ship in a closed release",
+    "mujoco-studio-wasm": "a browser viewer nothing here opens",
+    "jedi": "completion in an interactive shell",
+}
+# Files of kept packages that a release does without: what they are is in docs/distribution.md.
+PRUNE = re.compile(r"""
+    (^|/)(tests?|__pycache__)/
+  | ^OpenGL/DLLS/                        # Windows libraries, some GPL
+  | ^reportlab/fonts/DarkGarden          # a GPL font nothing here uses
+  | ^threejs_materials/pbr_properties/.*\.(png|jpe?g|exr|webp|ktx2)$
+  | ^mujoco/MuJoCo_\(mjpython\)\.app/   # a viewer's launcher nothing here starts
+  | \.pyi$
+""", re.X)
+# Of the interpreter: the shell's editor, the installer, the Tk toolkit, headers, tests.
+NO_STDLIB = ["ensurepip", "idlelib", "lib2to3", "pydoc_data", "site-packages", "test", "tkinter", "turtledemo",
+             "__pycache__", "config-*", "_tkinter*", "turtle.py"]
+
+
+def die(msg: str) -> None:
+    sys.exit(f"bundle: {msg}")
+
+
+def sh(*cmd, **kw) -> str:
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    if r.returncode:
+        die(f"{' '.join(map(str, cmd))[:200]} failed ({r.returncode})\n{(r.stderr or r.stdout)[-3000:]}")
+    return r.stdout
+
+
+def commit_of(argv: list[str]) -> tuple[str, str]:
+    """(the name asked for, its full id)."""
+    if len(argv) > 1 or any(a.startswith("-") for a in argv):
+        die("usage: tools/bundle [COMMIT] [--to DIR]")
+    tags = sh("git", "-C", ROOT, "tag", "-l", "checkpoint/*", "--sort=-v:refname").split()
+    name = argv[0] if argv else tags[0] if tags else "main"
+    return name, sh("git", "-C", ROOT, "rev-parse", "--verify", f"{name}^{{commit}}").strip()
+
+
+def packages(pyproject: Path) -> dict:
+    """The installed distributions that the project needs, by name, without LEFT_OUT and what only it needs."""
+    todo = [(Requirement(r), ()) for r in tomllib.loads(pyproject.read_text())["project"]["dependencies"]]
+    found: dict = {}
+    while todo:
+        req, extras = todo.pop()
+        name = canonicalize_name(req.name)
+        if name in LEFT_OUT or req.marker and not any(req.marker.evaluate({"extra": e}) for e in extras or ("",)):
+            continue
+        if name in found and not req.extras:
+            continue
+        try:
+            dist = found[name] = md.distribution(req.name)
+        except md.PackageNotFoundError:
+            die(f"{req} is not installed in {SITE}")
+        if not req.specifier.contains(dist.version, prereleases=True):
+            die(f"{req} is asked for and {dist.version} is installed")
+        todo += [(Requirement(r), tuple(req.extras)) for r in dist.requires or ()]
+    return found
+
+
+def clone(src: Path, dst: Path) -> None:
+    """A copy that shares its blocks with the source where the disk can."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+
+
+def copy_packages(dists: dict, site: Path) -> None:
+    for d in dists.values():
+        if d.files is None:
+            die(f"{d.metadata['Name']} has no list of its files")
+        for f in d.files:
+            rel = str(f)
+            src = SITE / rel
+            if rel.startswith("..") or PRUNE.search(rel) or not src.is_file():
+                continue  # `..`: commands and manual pages
+            clone(src, site / rel)
+
+
+def copy_python(dst: Path) -> None:
+    base = Path(sys.base_prefix).resolve()
+    exe = base / "bin" / "python3.12"
+    if outside(exe):
+        die(f"{exe} links to {outside(exe)}: it cannot move. Use a standalone build of Python in .venv")
+    clone(exe, dst / "bin" / "python3.12")
+    shutil.copytree(base / "lib" / "python3.12", dst / "lib" / "python3.12", symlinks=True,
+                    ignore=shutil.ignore_patterns(*NO_STDLIB))
+    for f in (dst / "lib" / "python3.12").glob("_sysconfigdata*.py"):  # where compilers would find headers
+        text = f.read_text()
+        for home in {str(base), sys.base_prefix}:
+            text = text.replace(home, "/install")
+        f.write_text(text)
+
+
+def outside(lib: Path) -> list[str]:
+    """What a program or library links to beyond macOS and paths relative to itself."""
+    out = subprocess.run(["otool", "-L", str(lib)], capture_output=True, text=True).stdout
+    own = subprocess.run(["otool", "-D", str(lib)], capture_output=True, text=True).stdout.splitlines()[1:]
+    deps = [ln.split(" (compat")[0].strip() for ln in out.splitlines() if ln.startswith("\t")]
+    return sorted({d for d in deps if not d.startswith(("/usr/lib/", "/System/", "@")) and d not in own})
+
+
+def machos(app: Path) -> list[Path]:
+    magic = {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"}
+    out = []
+    for p in app.rglob("*"):
+        if p.is_file() and not p.is_symlink():
+            with p.open("rb") as f:
+                if f.read(4) in magic:
+                    out.append(p)
+    return out
+
+
+def oldest_macos(libs: list[Path]) -> str:
+    """The first macOS every one of these accepts: the app can promise no older one."""
+    out = "".join(sh("otool", "-l", *libs[i:i + 50]) for i in range(0, len(libs), 50))
+    return max(re.findall(r"^\s*minos ([\d.]+)$", out, re.M), key=lambda v: [int(x) for x in v.split(".")])
+
+
+def check(app: Path) -> list[Path]:
+    """Nothing links outside, and no file names this checkout, its .venv or the interpreter's old home."""
+    libs = machos(app)
+    for p in libs:
+        if outside(p):
+            die(f"{p.relative_to(app)} links to {outside(p)}")
+    main = Path(sh("git", "-C", ROOT, "worktree", "list", "--porcelain").splitlines()[0].split(" ", 1)[1])
+    needles = {str(x).encode() for x in (ROOT, main, SITE, Path(sys.base_prefix), Path(sys.base_prefix).resolve(), Path.home())}
+    named = [str(p.relative_to(app)) for p in app.rglob("*") if p.is_file() and any(n in p.read_bytes() for n in needles)]
+    if named:
+        die(f"{len(named)} files name a path of this computer: {', '.join(named[:8])}")
+    return libs
+
+
+def main() -> int:
+    t0 = time.monotonic()
+    argv, dist = sys.argv[1:], DIST
+    if "--to" in argv[:-1]:
+        i = argv.index("--to")
+        dist = Path(argv[i + 1]).resolve()
+        del argv[i:i + 2]
+    name, commit = commit_of(argv)
+    target = dist / "AnyShape.app"
+    programs = [*target.glob("Contents/MacOS/*"), *target.glob("Contents/Resources/python/bin/*")]
+    if programs and subprocess.run(["/usr/sbin/lsof", "-t", "--", *map(str, programs)], capture_output=True).stdout:
+        die(f"{target} is running: quit it first")
+    stage = ROOT / ".scratch" / "bundle" / f"{time.strftime('%Y%m%d-%H%M%S')}-{commit[:7]}"
+    src = stage / "src"
+    src.mkdir(parents=True)
+    sh("git", "-C", ROOT, "archive", "-o", stage / "src.tar", commit)
+    sh("tar", "-xf", stage / "src.tar", "-C", src)
+    if not (src / "macos" / "launcher.c").is_file():
+        die(f"{name} is older than the app that carries its own code: name a later commit")
+    sh(src / "macos" / "build.sh", stage, env={**os.environ, "ANYSHAPE_COMMIT": commit})
+    app = stage / "AnyShape.app"
+    plist = app / "Contents" / "Info.plist"
+    least = sh("plutil", "-extract", "LSMinimumSystemVersion", "raw", plist).strip()
+    sh("clang", "-Os", "-Wall", "-Werror", f"-mmacosx-version-min={least}", "-o", app / "Contents" / "MacOS" / "anyshape",
+       src / "macos" / "launcher.c")
+
+    res = app / "Contents" / "Resources"
+    python, code = res / "python", res / "app"
+    copy_python(python)
+    dists = packages(src / "pyproject.toml")
+    site = python / "lib" / "python3.12" / "site-packages"
+    copy_packages(dists, site)
+    for d in ("anyshape", "examples"):
+        shutil.copytree(src / d, code / d)
+    for f in ("LICENSE", "NOTICE", "docs/licences.md"):
+        if (src / f).is_file():  # a commit from before they existed has none
+            clone(src / f, res / "licences" / Path(f).name)
+    for d in sorted((src / "examples").iterdir()):  # the start window's pictures of them
+        if (pic := src / "docs" / "img" / f"{d.name}.png").is_file():
+            clone(pic, code / "docs" / "img" / pic.name)
+    if (src / "macos" / "licences").is_dir():
+        shutil.copytree(src / "macos" / "licences", res / "licences", dirs_exist_ok=True)
+    (code / "COMMIT").write_text(commit + "\n")
+    (site / "anyshape.pth").write_text("../../../../app\n")
+    # Compiled once, here: the app never writes into itself. The hash mode ignores file times, which a copy
+    # may change; -s takes this folder's path out of what tracebacks print.
+    r = subprocess.run([python / "bin" / "python3.12", "-IB", "-m", "compileall", "-q", "-f", "-j", "4", "--invalidation-mode",
+                        "unchecked-hash", "-s", str(res), python / "lib", code], capture_output=True, text=True)
+    if not list((code / "anyshape" / "__pycache__").glob("cli.*.pyc")):
+        die(f"the code did not compile\n{r.stdout[-2000:]}{r.stderr[-2000:]}")
+
+    libs = check(app)
+    macos = oldest_macos(libs)
+    sh("plutil", "-replace", "LSMinimumSystemVersion", "-string", macos, plist)
+    anyshape = app / "Contents" / "MacOS" / "anyshape"
+    says = sh(anyshape, "--version", env={}, cwd="/").strip()
+    if commit[:7] not in says:
+        die(f"the app says {says!r}, not {commit[:7]}")
+    if target.exists():
+        target.rename(stage / "replaced.app")
+    dist.mkdir(parents=True, exist_ok=True)
+    DIST.mkdir(exist_ok=True)
+    if not (DIST / ".gitignore").exists():
+        (DIST / ".gitignore").write_text("*\n")  # dist/ is never committed
+    app.rename(target)
+    size = sum(p.lstat().st_size for p in target.rglob("*") if p.is_file())
+    version = sh("plutil", "-extract", "CFBundleShortVersionString", "raw", target / "Contents" / "Info.plist").strip()
+    print(f"built {target} version={version} commit={commit[:7]} from={name} macos={macos} mb={size / 1e6:.0f} "
+          f"packages={len(dists)} libraries={len(libs)} seconds={time.monotonic() - t0:.0f}")
+    return 0
+
+
+sys.exit(main())

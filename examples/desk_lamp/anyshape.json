@@ -1,0 +1,67 @@
+{
+  "name": "desk_lamp",
+  "root": "design:desk_lamp",
+  "gap": "a desk lamp with a weighted base and a 300 mm arm that tilts, LED strip powered from USB",
+  "budget_usd": 35.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {
+    "design:weight_plate": [
+      {
+        "supplier": "Walmart",
+        "price": 7.53,
+        "pn": "CAP RWP-002.5",
+        "url": "https://www.walmart.com/search?q=CAP+Barbell+2.5+lb+standard+plate",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "single 2.5 lb plate seen in a search result; listing not opened",
+        "pack": 1
+      }
+    ],
+    "design:dowel": [
+      {
+        "supplier": "Home Depot",
+        "price": 6.98,
+        "stock_mm": 914.4,
+        "pn": "3/4 in x 36 in Oak Round Dowel 10001548",
+        "url": "https://www.homedepot.com/p/3-4-in-x-3-4-in-x-36-in-Oak-Round-Dowel-10001548/206016633",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "price from the listing in a search result",
+        "pack": 1
+      }
+    ],
+    "usb_led_strip_5v": [
+      {
+        "supplier": "Amazon",
+        "price": 7.99,
+        "url": "https://www.amazon.com/s?k=usb+led+strip+5v+warm+white+1m",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "1 m 5 V USB LED strip, 2835, 60 LEDs/m, with its lead and plug; typical price, no listing read",
+        "pack": 1
+      }
+    ],
+    "M5 x 35 bolt and nyloc nut": [
+      {
+        "supplier": "Home Depot",
+        "price": 1.5,
+        "url": "https://www.homedepot.com/s/m5%20x%2035%20bolt",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "one bolt, two washers and a nylon insert nut from the bins; no listing read",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rates": "hobby"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "name": "laundry_arm",
+  "root": "design:laundry_arm",
+  "gap": "A robot arm on a table that picks a sock off the floor and drops it in a basket; the sock, floor, table and basket are modeled.",
+  "budget_usd": 300.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "base": {
+      "set": {},
+      "swap": {},
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    },
+    "pick": {
+      "set": {},
+      "swap": {},
+      "pose": {
+        "turret": 26.565,
+        "upper": -30.5474,
+        "fore": -42.025,
+        "hand": -39.2566,
+        "finger": 0.0
+      },
+      "place": {},
+      "shapes": {},
+      "add": {}
+    },
+    "drop": {
+      "set": {},
+      "swap": {},
+      "pose": {
+        "turret": -51.3394,
+        "upper": 28.215,
+        "fore": -71.3762,
+        "hand": -75.8119
+      },
+      "place": {},
+      "shapes": {},
+      "add": {}
+    },
+    "elbow_ds3218": {
+      "set": {},
+      "swap": {
+        "elbow_servo": "ds3218"
+      },
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    },
+    "sock_further": {
+      "set": {
+        ".sock_x": 620.0
+      },
+      "swap": {},
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    }
+  },
+  "offers": {
+    "header_254": [
+      {
+        "supplier": "Amazon",
+        "price": 0.1,
+        "url": "https://www.amazon.com/s?k=2.54mm+pin+header",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "wire_16awg": [
+      {
+        "supplier": "Amazon",
+        "price": 0.5,
+        "url": "https://www.amazon.com/s?k=16+AWG+silicone+wire",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "wire_18awg": [
+      {
+        "supplier": "Amazon",
+        "price": 0.4,
+        "url": "https://www.amazon.com/s?k=18+AWG+silicone+wire",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "wire_22awg": [
+      {
+        "supplier": "Amazon",
+        "price": 0.3,
+        "url": "https://www.amazon.com/s?k=22+AWG+silicone+wire",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rate_set": "hobby"
+    }
+  }
+}

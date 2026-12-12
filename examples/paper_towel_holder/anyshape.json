@@ -1,0 +1,95 @@
+{
+  "name": "paper_towel_holder",
+  "root": "design:main",
+  "gap": "A kitchen paper towel holder that stands on the counter and does not tip over when a sheet is torn off one-handed.",
+  "budget_usd": 30.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "standard": {
+      "set": {},
+      "swap": {},
+      "pose": {},
+      "place": {}
+    },
+    "short_roll": {
+      "set": {
+        ".roll_length": 230.0
+      },
+      "swap": {},
+      "pose": {},
+      "place": {}
+    },
+    "wide_base": {
+      "set": {
+        "base.diameter": 205.0
+      },
+      "swap": {},
+      "pose": {},
+      "place": {}
+    },
+    "tapered": {
+      "set": {},
+      "swap": {
+        "post": "design:tapered_post"
+      },
+      "pose": {},
+      "place": {}
+    }
+  },
+  "offers": {
+    "design:weight_plate": [
+      {
+        "supplier": "Walmart",
+        "price": 14.99,
+        "pack": 4,
+        "pn": "1910110815",
+        "url": "https://www.walmart.com/ip/1910110815",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "CAP Barbell 10 lb Standard 1 in Weight Plate Set (2.5 lb x 4); price from the search listing, the page refused automated reading; two plates used, two spare"
+      },
+      {
+        "supplier": "Walmart",
+        "price": 7.53,
+        "pn": "CAP RWP-002.5",
+        "url": "https://www.walmart.com/search?q=CAP+Barbell+2.5+lb+standard+plate",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "single 2.5 lb plate as seen in a search result; listing not opened",
+        "pack": 1
+      }
+    ],
+    "design:dowel": [
+      {
+        "supplier": "Home Depot",
+        "price": 6.98,
+        "pn": "3/4 in x 36 in Oak Round Dowel, model 10001548 (Internet 206016633)",
+        "url": "https://www.homedepot.com/p/3-4-in-x-3-4-in-x-36-in-Oak-Round-Dowel-10001548/206016633",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "price from the listing in a search result; the page refuses automated reads; out of stock in store at that read",
+        "pack": 1
+      },
+      {
+        "supplier": "Rockler",
+        "price": 7.99,
+        "pn": "Dowel Rods - Oak - 36 in, 3/4 in",
+        "url": "https://www.rockler.com/dowel-rods-oak-36-choose-size",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "7.99 each, 7.19 each for 10 or more (search listing)",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rates": "hobby"
+    }
+  }
+}

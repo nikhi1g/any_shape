@@ -1,0 +1,21 @@
+#!/bin/sh
+# Run a heavy command in one of N machine-wide slots, at low priority and with few threads, so a
+# fleet of agents cannot swamp the computer. Usage: tools/slot COMMAND [ARGS...]
+# Heavy means anything that loads the geometry kernel: tests, builds, renders, slicing, meshing,
+# simulation, a headless browser. N is $ANYSHAPE_SLOTS, else /tmp/anyshape-slots/limit, else 5.
+D=/tmp/anyshape-slots
+mkdir -p "$D"
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
+export ANYSHAPE_NO_DAEMON=${ANYSHAPE_NO_DAEMON-1}
+while :; do
+  # The lead can change the limit while the fleet runs: echo 3 > /tmp/anyshape-slots/limit
+  N=${ANYSHAPE_SLOTS:-$(cat "$D/limit" 2>/dev/null || echo 5)}
+  i=0
+  while [ "$i" -lt "$N" ]; do
+    /usr/bin/lockf -k -s -t 0 "$D/$i" nice -n 10 "$@"
+    rc=$?
+    [ "$rc" -ne 75 ] && exit "$rc"   # 75: that slot is taken
+    i=$((i + 1))
+  done
+  sleep 2
+done

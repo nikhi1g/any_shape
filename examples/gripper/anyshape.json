@@ -1,0 +1,42 @@
+{
+  "name": "gripper",
+  "root": "design:gripper",
+  "gap": "A two-finger parallel gripper for a small robot arm: one servo, a rack and pinion or linkage so both fingers move together, opens 60 mm, holds a 300 g can; the can is modeled. Budget 45 dollars.",
+  "budget_usd": 45.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {
+    "M3 x 10 screw": [
+      {
+        "supplier": "Home Depot",
+        "price": 1.38,
+        "url": "https://www.homedepot.com/s/m3%20x%2010%20screw",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "a small bag of M3 x 10 machine screws from the bins; no listing read",
+        "pack": 1
+      }
+    ],
+    "M3 x 25 screw and nut": [
+      {
+        "supplier": "Home Depot",
+        "price": 1.38,
+        "url": "https://www.homedepot.com/s/m3%20x%2025%20screw",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "a small bag of M3 x 25 machine screws with nuts from the bins; no listing read",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rates": "hobby"
+    }
+  }
+}

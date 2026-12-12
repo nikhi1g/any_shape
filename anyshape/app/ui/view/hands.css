@@ -1,0 +1,40 @@
+/* The handles, dimensions, snap menu and hint of view/hands.js. */
+.hd { position: absolute; inset: 0; pointer-events: none; overflow: hidden; font: 12px var(--font, system-ui, sans-serif); }
+.hd svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hd-foot { fill: none; stroke: var(--fg-strong); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
+.hd-land { fill: rgba(83, 155, 245, 0.08); stroke: var(--accent); stroke-width: 1; opacity: 0.8; }
+.hd-h { fill: var(--fg-strong); stroke: var(--bg-inset); stroke-width: 1.5; }
+.hd-h.side { fill: var(--bg-overlay); stroke: var(--fg-strong); stroke-width: 1; }
+.hd-h.lift { fill: var(--bg-overlay); stroke: var(--fg-strong); stroke-width: 1; stroke-linejoin: round; }
+.hd-turn { fill: none; stroke: var(--fg-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hd-turn-edge { fill: none; stroke: var(--bg-inset); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.hd-h.on, .hd-h.side.on, .hd-h.lift.on { fill: var(--accent); stroke: var(--fg-strong); }
+.hd-turn.on { stroke: var(--accent); }
+.hd-dim { fill: none; stroke: var(--fg); stroke-width: 1; }
+.hd-band { fill: rgba(83, 155, 245, 0.14); stroke: var(--accent); stroke-width: 1; fill-rule: evenodd; }
+.hd-band.outer { fill: rgba(83, 155, 245, 0.06); stroke-opacity: 0.6; }
+.hd-swept { fill: rgba(198, 144, 38, 0.4); stroke: var(--attention); stroke-width: 1; }
+.hd-box { fill: rgba(83, 155, 245, 0.1); stroke: var(--accent); stroke-width: 1; }
+.hd-num {
+  position: absolute; left: 0; top: 0; box-sizing: content-box; min-width: 3ch; height: 18px; padding: 0 5px; pointer-events: auto; text-align: center;
+  font: 12px var(--mono, ui-monospace, Menlo, monospace); color: var(--fg-strong); background: var(--bg-overlay); border: 1px solid var(--border); border-radius: 6px; outline: none;
+}
+.hd-num:hover { border-color: var(--fg-muted); }
+.hd-num:focus { border-color: var(--accent); background: var(--bg-inset); }
+.hd-num:read-only { pointer-events: none; }
+.hd-hint {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 14px;
+  color: var(--fg); background: var(--bg-overlay); border: 1px solid var(--border);
+}
+.hd-hint span + span { margin-left: 14px; }
+.hd-hint kbd { font: inherit; color: var(--accent); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; margin-right: 5px; }
+.hd-snap { position: absolute; right: 10px; bottom: 10px; pointer-events: auto; display: flex; align-items: center; gap: 6px; color: var(--fg-muted); }
+.hd-snap select { color: var(--fg); background: var(--bg-overlay); border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; font: inherit; }
+.hd [hidden] { display: none; }
+
+/* the Help button is its key where the window is narrow */
+#top .narrow { display: none; }
+@media (max-width: 1150px) { #top .narrow { display: inline; } #top .wide { display: none; } #top button:has(.narrow) { padding: 0 6px; } }
+
+/* Help: an action that cannot run yet is listed, quieter, with what it waits for */
+.cp-item.off > :first-child { color: var(--fg-muted); }

@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Run a committed snapshot, never the files in a developer's checkout."""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from xml.etree import ElementTree
+
+from ci_rules import git
+from ci_checkpoint import checkpoints, latest, mark, versions
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = Path.home() / "Library/Logs/DiagnosticReports"
+STAGES = ("rules", "static", "fast", "suite", "smoke")
+EVERY = 1800  # seconds between the starts of the watcher's runs: the builders need the computer too
+# Seconds before a stage counts as hung: about four times its measured time, the wait for a slot included.
+LIMITS = dict(rules=120, static=120, fast=300, suite=3600, smoke=1800)
+FAST = ("app_cli app_commands app_doctor app_guide_short app_new_agents ci bom_offers "
+        "check_rules core_concurrent core_undo_reason project_writers").split()
+
+
+def storage():
+    return Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")).parent / ".ci"
+
+
+@contextmanager
+def held(path):
+    """Yield whether this process got the lock at `path`, which ends with the process however it ends."""
+    with path.open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+        else:
+            yield True
+
+
+def diagnostics():
+    """Compare file names only: the system later moves a report to a subfolder, and that is not a new
+    one. Never open, move or delete the user's reports."""
+    def onerror(exc):
+        if not isinstance(exc, FileNotFoundError):
+            raise exc
+
+    return {name for _, _, names in os.walk(REPORTS, onerror=onerror) for name in names}
+
+
+def finish_rules(before, folder, stages):
+    found = diagnostics() - before
+    # Ours are named for the window, the command or the interpreter; another program's crash is not this run's.
+    new = {name for name in found if name.lower().startswith(("anyshape", "python"))}
+    with (folder / "rules.log").open("a") as log:
+        print(f"{len(new)} new diagnostic reports during this run", file=log)
+        for name in sorted(found - new):
+            print(f"not counted, another program's: {name}", file=log)
+        if new:
+            for name in sorted(new):
+                print(name, file=log)
+            rules = stages.setdefault("rules", dict(seconds=0, failures=[]))
+            rules["status"] = "failed"
+            rules["failures"].append(f"{len(new)} new diagnostic reports, see rules.log")
+            print(rules["failures"][-1], flush=True)
+
+
+def command(stage, folder, base):
+    if stage in ("rules", "static"):
+        return ["tools/py", "tools/ci_rules.py", stage, base]
+    if stage == "smoke":
+        return ["tools/slot", "tools/py", "tools/ci_smoke.py"]
+    # -v against the project's own -q: each line names its test file, so a run that dies says where.
+    cmd = ["tools/py", "-m", "pytest", "-v", "--tb=short", "--junitxml", str(folder / (stage + ".xml"))]
+    if stage == "fast":
+        return cmd + [f"tests/test_{name}.py" for name in FAST]
+    return ["tools/slot", *cmd, "tests"]
+
+
+def test_counts(stage, report):
+    tests = ElementTree.parse(report).findall(".//testcase")
+    ran = [t for t in tests if t.find("skipped") is None]
+    if not ran:
+        raise ValueError("no tests ran")
+    if stage == "suite":
+        # A module skipped as it loads (a tool is missing) is one case with no class: its name is the module.
+        def modules(cases):
+            return {t.get("classname") or t.get("name") for t in cases}
+        idle = modules(tests) - modules(ran)
+        if idle:
+            raise ValueError(f"no tests ran in {', '.join(sorted(idle))}")
+    return {"tests": len(tests), "skipped": len(tests) - len(ran)}
+
+
+def stop(child):
+    """End a stage and everything it started: an interrupt first, so the tests put away their own."""
+    for sig, grace in ((signal.SIGINT, 10), (signal.SIGKILL, 10)):
+        try:
+            os.killpg(child.pid, sig)
+        except ProcessLookupError:
+            return
+        try:
+            child.wait(grace)
+        except subprocess.TimeoutExpired:
+            continue
+
+
+def run_stage(stage, tree, folder, base):
+    start = time.monotonic()
+    log = folder / (stage + ".log")
+    print(f"  {stage}  {log}", flush=True)
+    info = {"status": "unavailable", "failures": []}
+    env = dict(os.environ, ANYSHAPE_NO_DAEMON="1", PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1",
+               PYTHONPATH=str(tree))
+    for key in ("ANYSHAPE_PROJECT", "PYTEST_ADDOPTS", "PYTEST_CURRENT_TEST"):
+        env.pop(key, None)
+    with log.open("w") as stream:
+        try:
+            cmd = command(stage, folder, base)
+            # A group of its own, so that a hung or interrupted stage leaves no process behind.
+            with subprocess.Popen(cmd, cwd=tree, env=env, text=True, errors="replace", start_new_session=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as child:
+                hung = threading.Event()
+                timer = threading.Timer(LIMITS[stage], lambda: (hung.set(), stop(child)))
+                timer.start()
+                try:
+                    for line in child.stdout:
+                        stream.write(line)
+                        stream.flush()
+                        print(line.rstrip(), flush=True)
+                        if line.startswith(("FAILED ", "ERROR ")):
+                            info["failures"].append(line.strip().split(" - ")[0])
+                    code = child.wait()
+                except BaseException:
+                    stop(child)
+                    raise
+                finally:
+                    timer.cancel()
+            if hung.is_set():
+                info["failures"].append(f"{stage} stopped after {LIMITS[stage]}s without finishing")
+                raise ValueError(info["failures"][-1])
+            info["exit"] = code
+            if stage in ("fast", "suite"):
+                if not (folder / (stage + ".xml")).exists():
+                    info["failures"].append(f"{stage} ended without a result (exit {code}), see the last line of {log.name}")
+                    raise ValueError(info["failures"][-1])
+                info.update(test_counts(stage, folder / (stage + ".xml")))
+            if code not in (126, 127):
+                info["status"] = "failed" if code else "passed"
+        except (OSError, ValueError, ElementTree.ParseError) as exc:
+            print(f"could not complete {stage}: {exc}", file=stream)
+            print(f"could not complete {stage}: {exc}", flush=True)
+    info["seconds"] = round(time.monotonic() - start, 2)
+    print(f"  {stage} {info['status']} in {info['seconds']}s", flush=True)
+    return info
+
+
+def summary(run):
+    failed = [name for name, info in run.get("stages", {}).items() if info["status"] != "passed"]
+    detail = f" failed={','.join(failed)}" if failed else ""
+    return f"{run['commit'][:10]} {run['stage']} {run['verdict']} {run['seconds']}s {run['id']}{detail}"
+
+
+def record(directory, run):
+    with (directory / "history.jsonl").open("a") as out:
+        fcntl.flock(out, fcntl.LOCK_EX)
+        out.write(json.dumps(run, separators=(",", ":")) + "\n")
+
+
+def status(directory):
+    history = directory / "history.jsonl"
+    if not history.exists():
+        print("No runs recorded")
+        return
+    for line in reversed(history.read_text().splitlines()[-20:]):
+        print(summary(json.loads(line)))
+
+
+def sweep(directory):
+    """Put away the checkouts of runs whose process was killed. A live run holds its folder's lock; a
+    folder without one belongs to another version of this file, which may be running."""
+    for lock in directory.glob("*/running"):
+        tree = lock.with_name("checkout")
+        with held(lock) as dead:
+            if dead and tree.exists() and subprocess.call(["git", "worktree", "remove", str(tree)]):
+                print(f"retained snapshot {tree}", file=sys.stderr)
+
+
+def pipeline(ref, stages, directory):
+    directory.mkdir(exist_ok=True)
+    sweep(directory)
+    folder = Path(tempfile.mkdtemp(prefix=time.strftime("%Y%m%d-%H%M%S-"), dir=directory))
+    with held(folder / "running"), (directory / "full.lock").open("a") as turn:
+        try:
+            if tuple(stages) == STAGES:  # one full run at a time, whoever asks
+                try:
+                    fcntl.flock(turn, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    print("Waiting for another full run to end", flush=True)
+                    fcntl.flock(turn, fcntl.LOCK_EX)
+            # Named only now: while this waited its turn, the ref may have moved.
+            return verify(git("rev-parse", ref), stages, directory, folder)
+        finally:
+            (folder / "running").unlink()
+
+
+def verify(commit, stages, directory, folder):
+    start = time.monotonic()
+    tree = folder / "checkout"
+    run = dict(commit=commit, id=folder.name, stage="checkout", verdict="red", stages={})
+    print(f"{commit}  {folder}", flush=True)
+    created = False
+    try:
+        before = diagnostics()
+        git("worktree", "add", "--quiet", "--detach", str(tree), commit)
+        created = True
+        if git("-C", str(tree), "status", "--porcelain"):
+            raise ValueError("snapshot is not clean")
+        base = latest(commit)
+        for stage in stages:
+            run["stage"] = stage
+            run["stages"][stage] = run_stage(stage, tree, folder, base)
+        if git("-C", str(tree), "rev-parse", "HEAD") != commit or git("-C", str(tree), "diff", "--name-only", "HEAD"):
+            raise ValueError("the snapshot changed during verification")
+        finish_rules(before, folder, run["stages"])
+        if all(s["status"] == "passed" for s in run["stages"].values()):
+            run["verdict"] = "green" if tuple(stages) == STAGES else "partial"
+        if run["verdict"] == "green":
+            run["versions"] = versions(tree)
+            run["seconds"] = round(time.monotonic() - start, 2)
+            mark(run, directory)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        run["verdict"] = "red"
+        (folder / "error.log").write_text(str(exc))
+        print(exc, file=sys.stderr)
+    finally:
+        if created:
+            # Keep unexpected tracked changes for inspection instead of forcing removal.
+            if subprocess.call(["git", "worktree", "remove", str(tree)]):
+                print(f"retained snapshot {tree}", file=sys.stderr)
+        run["seconds"] = round(time.monotonic() - start, 2)
+        record(directory, run)
+        print(summary(run), flush=True)
+    return run
+
+
+def watch(directory, once=False):
+    directory.mkdir(exist_ok=True)
+    with held(directory / "watch.lock") as alone:
+        if not alone:
+            print("Another watcher is running", file=sys.stderr)
+            return 1
+        os.nice(5)  # on top of the 10 that tools/slot adds
+        return follow(directory, once)
+
+
+def full_runs(directory):
+    """(commit, when it started) of every run of all stages, oldest first."""
+    history = directory / "history.jsonl"
+    runs = [json.loads(line) for line in history.read_text().splitlines()] if history.exists() else []
+    return [(r["commit"], time.mktime(time.strptime(r["id"][:15], "%Y%m%d-%H%M%S")))
+            for r in runs if tuple(r["stages"]) == STAGES]
+
+
+def follow(directory, once):
+    """Run the newest main that has had no full run, at most one every EVERY seconds."""
+    said = ""
+    while True:
+        runs = full_runs(directory)  # read again each time: a run started by hand counts too
+        done, start = runs[-1] if runs else ("", 0)
+        if not said:
+            said = done or "none"
+            print(f"Watching main, the last full run was {said[:10]}", flush=True)
+        head = git("rev-parse", "refs/heads/main")
+        wait = start + EVERY - time.time()
+        with held(directory / "full.lock") as free:
+            pass
+        if head == done or wait > 0 or not free:  # the run in progress may be of this very commit
+            if head not in (done, said):
+                said = head
+                print(f"{head[:10]} waits " + (f"{wait / 60:.0f} min" if wait > 0 else "for a run to end"), flush=True)
+            time.sleep(2)
+            continue
+        run = pipeline("refs/heads/main", STAGES, directory)
+        if run["verdict"] == "red":
+            problems = [f for stage in run["stages"].values() for f in stage["failures"]]
+            message = " ".join([summary(run), *problems])[:6000]
+            if subprocess.run(["tools/mail", "ci", "send", "lead", message]).returncode:
+                print("could not mail the lead", file=sys.stderr, flush=True)  # the next main still gets its run
+        if once:
+            return int(run["verdict"] == "red")
+
+
+def terminate(*_):
+    raise SystemExit("stopped")  # unwinds: the stage is ended, its checkout removed, the run recorded
+
+
+def main():
+    os.chdir(ROOT)
+    for sig in (signal.SIGTERM, signal.SIGHUP):  # a kill, or the pane closed
+        signal.signal(sig, terminate)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", default="run", choices=("run", "status", "watch", "checkpoints", *STAGES))
+    parser.add_argument("--through", choices=STAGES, help="stop after this stage")
+    parser.add_argument("--once", action="store_true", help="watch until one run has ended")
+    args = parser.parse_args()
+    if args.once and args.action != "watch":
+        parser.error("--once is for watch")
+    if args.through and args.action != "run":
+        parser.error("--through is for a pipeline run")
+    directory = storage()
+    if args.action == "checkpoints":
+        for name in checkpoints():
+            print(name, git("tag", "-l", name, "--format=%(subject)"))
+        return
+    if args.action == "status":
+        return status(directory)
+    if args.action == "watch":
+        return watch(directory, args.once)
+    stages = STAGES if args.action == "run" else (args.action,)
+    if args.through:
+        stages = STAGES[:STAGES.index(args.through) + 1]
+    run = pipeline("HEAD", stages, directory)
+    return int(run["verdict"] == "red")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

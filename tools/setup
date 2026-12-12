@@ -1,0 +1,19 @@
+#!/bin/sh
+# Set up this checkout for development, in .venv/ beside this folder: Python 3.12, every package at the
+# version the tests passed with, and the `anyshape` command. Run it again after a pull: it only adds
+# what changed. It needs Apple's Command Line Tools (git, clang, swiftc) and the network, nothing else;
+# `uv`, which fetches Python and the packages, is taken from PATH or put in .venv-uv/.
+set -eu
+cd "$(dirname "$0")/.."
+[ "$(uname -s) $(uname -m)" = "Darwin arm64" ] || { echo "setup: needs a Mac with Apple silicon" >&2; exit 1; }
+xcode-select -p >/dev/null 2>&1 || { echo "setup: run xcode-select --install first, then this again" >&2; exit 1; }
+uv=$(command -v uv || true)
+if [ -z "$uv" ]; then
+  uv=$PWD/.venv-uv/bin/uv
+  [ -x "$uv" ] || { /usr/bin/python3 -m venv .venv-uv && .venv-uv/bin/pip install -q --disable-pip-version-check uv; }
+fi
+# A Python of uv's own, not one found on this Mac: only that kind can move into the app (tools/bundle).
+[ -x .venv/bin/python ] || "$uv" venv -q --managed-python --python 3.12 .venv
+"$uv" pip install -q --python .venv/bin/python -c tools/constraints.txt -e '.[dev]'
+echo "setup: ready, $(.venv/bin/anyshape --version)"
+echo "next: tools/ci --through fast, or put the command on your PATH with tools/install"

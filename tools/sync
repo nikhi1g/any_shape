@@ -1,0 +1,34 @@
+#!/bin/sh
+# Land this worktree: rebase its commits on main, then fast-forward main to them. Main stays
+# linear, and every other worktree sees the work at its next sync. Run it after each commit that
+# works, and whenever you need another module's latest code. It never touches uncommitted work.
+top=$(git rev-parse --show-toplevel) || exit 1
+main=$(git -C "$top" worktree list --porcelain | awk '/^worktree /{print substr($0, 10); exit}')
+branch=$(git -C "$top" rev-parse --abbrev-ref HEAD)
+[ "$top" = "$main" ] && { echo "sync: this is main; nothing to do"; exit 0; }
+if [ -n "$(git -C "$top" status --porcelain --untracked-files=no)" ]; then
+  echo "sync: commit your changes first (git add PATHS && git commit -m MSG -- PATHS)"; exit 1
+fi
+try=0
+while [ "$try" -lt 8 ]; do
+  if ! git -C "$top" rebase main >/dev/null 2>&1; then
+    files=$(git -C "$top" diff --name-only --diff-filter=U | tr '\n' ' ')
+    git -C "$top" rebase --abort >/dev/null 2>&1
+    echo "sync: conflict in: $files. Someone else owns that file; mail its owner, restore their version, commit, sync again."
+    exit 1
+  fi
+  before=$(git -C "$main" rev-parse HEAD)
+  # One landing at a time: two fast-forwards racing in the main checkout can leave its index stale.
+  if /usr/bin/lockf -k -t 60 /tmp/anyshape-sync.lock git -C "$main" merge --ff-only "$branch" >/dev/null 2>&1; then
+    echo "sync: ok main=$(git -C "$main" rev-parse --short HEAD) commits=$(git -C "$main" rev-list --count HEAD)"
+    if [ "$before" != "$(git -C "$main" rev-parse HEAD)" ]; then
+      mkdir -p "$main/.fleet"
+      git -C "$main" log --reverse --format="$(date +%H:%M) land %s" "$before"..HEAD >> "$main/.fleet/log"
+    fi
+    exit 0
+  fi
+  try=$((try + 1))
+  sleep 1
+done
+echo "sync: main kept moving or its checkout is busy; run tools/sync again"
+exit 1

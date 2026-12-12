@@ -1,0 +1,225 @@
+#!/bin/sh
+''''exec "$(dirname "$0")/py" "$0" "$@" # '''
+# Make a release on this computer, from the commit the pipeline marked as a checkpoint:
+#
+#     tools/release X.Y.Z [--dry-run] [--identity HASH [--xcode-notary | --notary-profile NAME]]
+#
+# One commit sets the version and moves the changelog's unreleased lines under it. The app is built from
+# that commit, signed, notarized when asked, zipped, and tried from the zip. Only then does
+# the branch move to the commit and the annotated tag vX.Y.Z appear, so a failed release leaves neither.
+# Everything lands in dist/release/X.Y.Z/ (a dry run: dist/release/X.Y.Z-dry/, and no branch or tag moves).
+# The identity is ad-hoc unless one is named by the SHA-1 hash that `security find-identity` prints. Nothing is pushed or uploaded, except the app to the
+# notary when asked: through the account signed in to Xcode, or a stored profile. docs/distribution.md has the steps that follow.
+import argparse
+import datetime
+import hashlib
+import os
+import plistlib
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VERSION = re.compile(r'^__version__ = "([^"]+)"', re.M)
+HEAD = "## Unreleased\n"
+
+
+def die(msg: str) -> None:
+    sys.exit(f"release: {msg}")
+
+
+def sh(*cmd, **kw) -> str:
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    if r.returncode:
+        die(f"{' '.join(map(str, cmd))[:200]} failed ({r.returncode})\n{(r.stderr or r.stdout)[-3000:]}")
+    return r.stdout
+
+
+def git(*args, **kw) -> str:
+    return sh("git", "-C", ROOT, *args, **kw).strip()
+
+
+def numbers(version: str) -> tuple[int, ...]:
+    if not re.fullmatch(r"(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}", version):
+        die(f"{version!r} is not MAJOR.MINOR.PATCH")
+    return tuple(map(int, version.split(".")))
+
+
+def dated(changelog: str, version: str, day: str) -> str:
+    """The changelog with its unreleased lines under `version`."""
+    _, found, rest = changelog.partition(HEAD)
+    if not found or not rest.partition("\n## ")[0].strip():
+        die("CHANGELOG.md has no line under Unreleased: say what the release brings")
+    return changelog.replace(HEAD, f"{HEAD}\n## {version} - {day}\n", 1)
+
+
+def release_commit(version: str, day: str) -> str:
+    """The commit that makes HEAD the release, with no branch, index or file touched."""
+    code, notes = "anyshape/__init__.py", "CHANGELOG.md"
+    texts = {code: git("show", f"HEAD:{code}") + "\n", notes: git("show", f"HEAD:{notes}") + "\n"}
+    now = VERSION.search(texts[code])
+    if not now or numbers(version) <= numbers(now[1]):
+        die(f"{version} does not follow {now and now[1]}")
+    texts[code] = VERSION.sub(f'__version__ = "{version}"', texts[code], count=1)
+    texts[notes] = dated(texts[notes], version, day)
+    with tempfile.TemporaryDirectory() as d:
+        env = {**os.environ, "GIT_INDEX_FILE": f"{d}/index"}
+        git("read-tree", "HEAD", env=env)
+        for path, text in texts.items():
+            blob = git("hash-object", "-w", "--stdin", input=text)
+            git("update-index", "--cacheinfo", f"100644,{blob},{path}", env=env)
+        tree = git("write-tree", env=env)
+    return git("commit-tree", tree, "-p", "HEAD", "-m", f"Version {version}")
+
+
+def programs(app: Path) -> list[Path]:
+    magic = {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"}
+    files = []
+    for p in app.rglob("*"):
+        if p.is_file() and not p.is_symlink():
+            with p.open("rb") as f:
+                if f.read(4) in magic:
+                    files.append(p)
+    return files
+
+
+def sign(app: Path, identity: str) -> int:
+    """Every program and library inside, then the app, with the hardened runtime."""
+    files = programs(app)
+    stamp = "--timestamp=none" if identity == "-" else "--timestamp"
+    base = ["codesign", "--force", "--options", "runtime", stamp, "--sign", identity]
+    python = app / "Contents" / "Resources" / "python" / "bin" / "python3.12"
+    rest = [p for p in files if p != python and p.parent != app / "Contents" / "MacOS"]
+    # Deepest first, and one alone before the rest: the keychain may ask at the first, and waits.
+    rest.sort(key=lambda p: -len(p.parts))
+    if identity != "-":
+        print(f"signing {len(files)} files: if the keychain asks, choose Always Allow; this waits", flush=True)
+    sh(*base, rest.pop(0))
+    for i in range(0, len(rest), 50):
+        sh(*base, *rest[i:i + 50])
+    # The interpreter alone loads libraries another hand may have signed: an ad-hoc signature names no
+    # team, and a user may put in an Open CASCADE of their own.
+    sh(*base, "--entitlements", ROOT / "macos" / "entitlements.plist", python)
+    sh(*base, app / "Contents" / "MacOS" / "anyshape")
+    sh(*base, app)
+    sh("codesign", "--verify", "--deep", "--strict", app)
+    return len(files)
+
+
+def notarize_with_xcode(app: Path, out: Path, identity: str) -> None:
+    """Send the app to the notary through the account signed in to Xcode, and put the stapled one in its place."""
+    info = plistlib.loads((app / "Contents" / "Info.plist").read_bytes())
+    said = subprocess.run(["codesign", "-dvv", app], capture_output=True, text=True).stderr
+    team = re.search(r"^TeamIdentifier=(\w{10})$", said, re.M)
+    if not team:
+        die("the signature names no team: the notary takes only a Developer ID signature")
+    work = Path(tempfile.mkdtemp(prefix="notary-", dir=out))
+    archive = work / "AnyShape.xcarchive"
+    (archive / "Products" / "Applications").mkdir(parents=True)
+    sh("ditto", app, archive / "Products" / "Applications" / app.name)
+    (archive / "Info.plist").write_bytes(plistlib.dumps({
+        "ArchiveVersion": 2, "CreationDate": datetime.datetime.now(), "Name": "AnyShape", "SchemeName": "AnyShape",
+        "ApplicationProperties": {
+            "ApplicationPath": f"Applications/{app.name}", "Architectures": ["arm64"], "SigningIdentity": identity,
+            "Team": team[1], **{k: info[k] for k in ("CFBundleIdentifier", "CFBundleShortVersionString", "CFBundleVersion")}}}))
+    (work / "options.plist").write_bytes(plistlib.dumps({
+        "method": "developer-id", "destination": "upload", "teamID": team[1], "signingStyle": "manual",
+        "signingCertificate": identity}))
+    print("sending the app to the notary through Xcode's account", flush=True)
+    sh("xcodebuild", "-exportArchive", "-archivePath", archive, "-exportOptionsPlist", work / "options.plist",
+       "-exportPath", work / "sent")
+    end = time.monotonic() + 3600
+    while True:  # the notary takes minutes; until then this command fails
+        r = subprocess.run(["xcodebuild", "-exportNotarizedApp", "-archivePath", archive, "-exportPath", work / "done"],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+        if time.monotonic() > end or re.search(r"rejected|invalid", r.stderr, re.I):
+            die(f"no notarized app; the archive stays in {work}\n{r.stderr[-2000:]}")
+        time.sleep(30)
+    done = work / "done" / app.name
+    changed = [p for p in programs(app) if (done / p.relative_to(app)).read_bytes() != p.read_bytes()]
+    print(f"the export signed {len(changed)} files again")
+    python = done / "Contents" / "Resources" / "python" / "bin" / "python3.12"
+    if "disable-library-validation" not in sh("codesign", "-d", "--entitlements", "-", "--xml", python):
+        die(f"the export dropped the interpreter's entitlement: {done}")
+    app.rename(work / "sent.app")
+    done.rename(app)
+
+
+def pack(app: Path, archive: Path) -> str:
+    archive.unlink(missing_ok=True)
+    sh("ditto", "-c", "-k", "--keepParent", "--sequesterRsrc", app, archive)
+    with archive.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    archive.with_name(archive.name + ".sha256").write_text(f"{digest}  {archive.name}\n")
+    return digest
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="tools/release", description="Make a release on this computer")
+    ap.add_argument("version", metavar="X.Y.Z")
+    ap.add_argument("--dry-run", action="store_true", help="from any clean commit; no branch or tag moves")
+    ap.add_argument("--identity", default="-", metavar="HASH", help="a signing identity of the keychain by its SHA-1 hash; default ad-hoc")
+    ap.add_argument("--notary-profile", metavar="NAME", help="credentials stored with `xcrun notarytool store-credentials`")
+    ap.add_argument("--xcode-notary", action="store_true", help="notarize through the account signed in to Xcode")
+    o = ap.parse_args()
+    notary = o.notary_profile or o.xcode_notary
+    numbers(o.version)
+    tag = f"v{o.version}"
+    if o.identity != "-" and not re.fullmatch(r"[0-9A-Fa-f]{40}", o.identity):
+        die("--identity takes the 40 digit hash that `security find-identity -v -p codesigning` prints")
+    if notary and o.identity == "-":
+        die("the notary takes only an app signed with --identity HASH")
+    if git("status", "--porcelain"):
+        die("commit your changes first")
+    if git("tag", "-l", tag):
+        die(f"{tag} exists: a released version never changes, take the next number")
+    marks = [t for t in git("tag", "-l", "checkpoint/*", "--points-at", "HEAD").split()
+             if git("cat-file", "-t", t) == "tag"]
+    if not marks and not o.dry_run:
+        die("HEAD is no checkpoint: start from one (tools/ci checkpoints), or try with --dry-run")
+
+    commit = release_commit(o.version, time.strftime("%Y-%m-%d"))
+    out = ROOT / "dist" / "release" / (o.version + ("-dry" if o.dry_run else ""))
+    print(sh(ROOT / "tools" / "bundle", commit, "--to", out), end="")
+    app = out / "AnyShape.app"
+    count = sign(app, o.identity)
+    if o.xcode_notary:
+        notarize_with_xcode(app, out, o.identity)
+    archive = out / f"AnyShape-{o.version}-macos-arm64.zip"
+    digest = pack(app, archive)
+    if o.notary_profile:
+        said = sh("xcrun", "notarytool", "submit", archive, "--keychain-profile", o.notary_profile, "--wait")
+        if "status: Accepted" not in said:
+            die(f"the notary refused it\n{said[-2000:]}")
+        sh("xcrun", "stapler", "staple", app)
+        digest = pack(app, archive)  # the ticket is inside the app now
+    if notary:
+        sh("xcrun", "stapler", "validate", app)
+
+    with tempfile.TemporaryDirectory() as d:  # the zip as another computer expands it
+        sh("ditto", "-x", "-k", archive, d)
+        there = Path(d) / "AnyShape.app"
+        sh("codesign", "--verify", "--deep", "--strict", there)
+        seen = subprocess.run(["spctl", "--assess", "--type", "execute", there], capture_output=True).returncode == 0
+        if notary and not seen:
+            die("the system still refuses the notarized app: spctl --assess -vv says why")
+        says = sh(there / "Contents" / "MacOS" / "anyshape", "--version", env={}, cwd="/").strip()
+        if says != f"anyshape version={o.version} commit={commit[:7]}":
+            die(f"the app in the zip says {says!r}")
+    if not o.dry_run:
+        git("merge", "--ff-only", commit)
+        git("tag", "-a", tag, commit, "-m", f"Any Shape {o.version}, from {marks[0]}")
+    print(f"{'tried' if o.dry_run else 'released'} {tag} commit={commit[:7]} signed={count} "
+          f"identity={'ad-hoc' if o.identity == '-' else 'named'} notarized={'yes' if notary else 'no'} "
+          f"opens_unasked={'yes' if seen else 'no'}")
+    print(f"zip {archive} mb={archive.stat().st_size / 1e6:.0f} sha256={digest}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

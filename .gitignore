@@ -1,0 +1,17 @@
+.venv/
+/.venv-uv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+/worktrees/
+/.worktrees/
+.anyshape/
+out/
+node_modules/
+.fleet/
+/.claude/
+.scratch/
+/.ci/
+/default.profraw

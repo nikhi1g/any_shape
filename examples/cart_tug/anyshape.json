@@ -1,0 +1,255 @@
+{
+  "name": "cart_tug",
+  "root": "design:main",
+  "gap": "Take a 96 gallon wheeled trash cart, loaded to 100 lb, down the driveway to the street and back for a person who cannot push it, on pavement up to 8% slope.",
+  "budget_usd": 400.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {
+    "design:gear_motor": [
+      {
+        "supplier": "eBay, teamxi",
+        "price": 85.0,
+        "pack": 2,
+        "url": "https://www.ebay.com/itm/323625070190",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "two used Jazzy wheelchair gear motors, left and right, 60 rpm at 12 V, 17 mm keyed shaft, brakes removed; read on the page"
+      }
+    ],
+    "design:drive_wheel": [
+      {
+        "supplier": "eBay, teamxi",
+        "price": 45.0,
+        "pack": 2,
+        "url": "https://www.ebay.com/itm/325273552368",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "two used foam-filled wheels 13 x 2 in, 17 mm bore; read on the page"
+      }
+    ],
+    "design:actuator_body": [
+      {
+        "supplier": "eBay, foreverunauto",
+        "price": 29.0,
+        "url": "https://www.ebay.com/itm/265416601794",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "12 V, 10 in, 1500 N, 5.7 mm/s, 3 A, stops itself; read on the page. The maker's store (mo.eco-worthy.com, L11TGF12V250-T-1) shows 51.76 in a search result, but its certificate fails, so it was not opened",
+        "pack": 1
+      }
+    ],
+    "design:actuator_rod": [
+      {
+        "supplier": "comes with the actuator",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "PWM speed control 12 V 40 A": [
+      {
+        "supplier": "Walmart",
+        "pn": "40A DC motor speed controller, item 17221950969",
+        "price": 21.14,
+        "url": "https://www.walmart.com/ip/40A-DC-Motor-Speed-Controller-12V-60V-with-Forward-Reverse-for-DC-Brush-Motors/17221950969",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "12 to 60 V, knob, 40 A peak and 24 A continuous by its listing, brand Sufanic on a marketplace, seller not shown; price and in stock from a search result, the page refuses to be read",
+        "pack": 1
+      },
+      {
+        "supplier": "eBay, everydaygadgetz",
+        "price": 17.23,
+        "url": "https://www.ebay.com/sch/i.html?_nkw=DC+motor+speed+controller+PWM+12V+40A+knob&LH_BIN=1&_sop=15",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "read in the list of results",
+        "pack": 1
+      }
+    ],
+    "speed knob": [
+      {
+        "supplier": "comes with the speed control",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "relays 12 V 40 A with sockets, 5 pack": [
+      {
+        "supplier": "Walmart",
+        "pn": "Nilight 12 AWG relay and harness, 5 pack, item 721177254",
+        "price": 24.99,
+        "url": "https://www.walmart.com/ip/Nilight-12-AWG-Waterproof-Automotive-Relay-and-Harness-Set-Tinned-Copper-40A-30A-5-Pack/721177254",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "5 pin SPDT 40/30 A with sockets on 12 AWG; price from a search result, stock and seller not shown, the page refuses to be read",
+        "pack": 1
+      },
+      {
+        "supplier": "Nilight",
+        "pn": "812227032197",
+        "price": 24.99,
+        "url": "https://www.nilight.com/products/5pack-5pin-spdt-12v-relay-w-12awg-tinned-copper-wires",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "the same set at its maker; listing read, in stock",
+        "pack": 1
+      },
+      {
+        "supplier": "eBay, myshot4",
+        "price": 7.99,
+        "url": "https://www.ebay.com/sch/i.html?_nkw=12V+40A+5+pin+SPDT+relay+socket+5+pack&LH_BIN=1&_sop=15",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "read in the list of results",
+        "pack": 1
+      }
+    ],
+    "design:caster_fork": [
+      {
+        "supplier": "Harbor Freight",
+        "pn": "63799",
+        "price": 19.99,
+        "url": "https://www.harborfreight.com/10-in-pneumatic-swivel-caster-63799.html",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "10 in pneumatic swivel caster, 300 lb; read on the page",
+        "pack": 1
+      }
+    ],
+    "design:caster_wheel": [
+      {
+        "supplier": "comes with the caster",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "concrete paver 12 x 12 in": [
+      {
+        "supplier": "Home Depot",
+        "pn": "Pavestone 71200, 12 x 12 x 1.5 in",
+        "price": 2.25,
+        "url": "https://www.homedepot.com/p/12-in-x-12-in-x-1-5-in-Pewter-Square-Concrete-Step-Stone-71200/100333077",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "about 15 lb each (estimate); price from a search result, listing not opened",
+        "pack": 1
+      }
+    ],
+    "M8x55 bolt and nyloc nut": [
+      {
+        "supplier": "in the hardware line",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "M8x100 bolt and nyloc nut": [
+      {
+        "supplier": "in the hardware line",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "design:lumber": [
+      {
+        "supplier": "Home Depot",
+        "price": 3.75,
+        "stock_mm": 2438.0,
+        "url": "https://www.homedepot.com/s/2x4x8%20lumber",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "2x4x8, read in the list of results",
+        "pack": 1
+      }
+    ],
+    "sla_12v_18ah": [
+      {
+        "supplier": "Home Depot",
+        "pn": "UPG UB12180",
+        "price": 38.99,
+        "url": "https://www.homedepot.com/p/UPG-12-Volt-18-Ah-I1-Terminal-Sealed-Lead-Acid-SLA-AGM-Rechargeable-Battery-UB12180/203770518",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "UPG UB12180 12 V 18 Ah AGM, I1 terminals; price from a search result, listing not opened",
+        "pack": 1
+      },
+      {
+        "supplier": "eBay, slabattery",
+        "price": 38.88,
+        "pn": "UPG",
+        "url": "https://www.ebay.com/sch/i.html?_nkw=12V+18Ah+SLA+battery&LH_BIN=1&_sop=15&LH_ItemCondition=1000",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "read in the list of results",
+        "pack": 1
+      }
+    ],
+    "key switch that cuts the battery, 50 A": [
+      {
+        "supplier": "Amazon",
+        "pn": "GRIP 38005",
+        "price": 22.95,
+        "url": "https://www.amazon.com/38005-Battery-Disconnect-Cut-Off-Switch/dp/B00425NBRI",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "100 A at 12 V with a detachable key; the page refuses to be read, so the price is the same part's at Walmart, out of stock there (search result); seller not shown",
+        "pack": 1
+      },
+      {
+        "supplier": "eBay, wma100",
+        "price": 12.34,
+        "url": "https://www.ebay.com/sch/i.html?_nkw=battery+disconnect+switch+50A+12V+24V&_sop=15",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "read in the list of results",
+        "pack": 1
+      }
+    ],
+    "wire_12awg": [
+      {
+        "supplier": "in the wiring line",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "docs/bom.md buys 12 AWG wire, terminals, diodes and boxes as one 17 USD line",
+        "pack": 1
+      }
+    ],
+    "blade_fuse": [
+      {
+        "supplier": "in the fuse holders line",
+        "price": 0.0,
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "docs/bom.md buys two holders with 15 to 40 A fuses, 6.59 USD",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rates": "hobby"
+    },
+    "elec": {
+      "awg_stock": [
+        12
+      ],
+      "connectors": false
+    }
+  }
+}

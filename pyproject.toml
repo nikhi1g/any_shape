@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anyshape"
+dynamic = ["version"]
+description = "Prompt hardware into reality: agent-driven CAD with drawings, checks, costs and sourcing"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+# build123d and vtk are pinned to the set that ran together in the kernel trial of the sibling
+# project on this machine (2026-12-12). Move a pin only with the tests green. Every entry is
+# imported by a module; bd_warehouse and meshio were dropped because none was. matplotlib draws
+# the stress picture (sim.fea); manifold3d gives fab.mesh its manifold verdict and trimesh reads STL
+# there (and in the tests, as a reader independent of the kernel).
+dependencies = [
+  "build123d==0.14.0",
+  "vtk==9.3.1",
+  "numpy",
+  "scipy",
+  "pillow",
+  "reportlab",
+  "mujoco",
+  "gmsh",
+  "scikit-fem",
+  "ezdxf",
+  "pypdf",
+  "matplotlib",
+  "manifold3d",
+  "trimesh==5.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "websockets", "psutil", "markdown-it-py"]
+
+[project.scripts]
+anyshape = "anyshape.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "anyshape.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["anyshape*"]
+
+[tool.setuptools.package-data]
+anyshape = ["**/*.json", "**/*.html", "**/*.js", "**/*.css", "**/*.svg", "**/*.md", "**/*.txt", "**/*.step"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

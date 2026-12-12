@@ -1,0 +1,67 @@
+{
+  "name": "pan_tilt_camera",
+  "root": "design:pan_tilt_camera",
+  "gap": "A small camera that can be turned to look around a room from a shelf, panned and tilted from a phone over Wi-Fi: two hobby servos, a camera module, a microcontroller board, printed brackets and the wiring.",
+  "budget_usd": 60.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {
+    "esp32_cam": [
+      {
+        "supplier": "Walmart, third-party seller",
+        "price": 11.3,
+        "url": "https://www.walmart.com/ip/ESP32-CAM-Development-Board-ESP-32S-WiFi-Multi-Function-Module-with-OV2640-Module-WIFI-Bluetooth-Module/16506457628",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "ESP32-CAM with OV2640; price from a search result, page not opened",
+        "pack": 1
+      }
+    ],
+    "sg90": [
+      {
+        "supplier": "Waveshare",
+        "pn": "15286",
+        "price": 1.69,
+        "url": "https://www.waveshare.com/SG90-Servo.htm",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "SG90, 2.0 kg.cm at 4.8 V, 10.5 g; read on the page",
+        "pack": 1
+      }
+    ],
+    "JST PH 2.0 mm": [
+      {
+        "supplier": "Adafruit",
+        "pn": "3814",
+        "price": 0.75,
+        "url": "https://www.adafruit.com/product/3814",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "note": "the library's JST PH 2-pin cable with header, 200 mm; one per connector the harness names",
+        "pack": 1
+      }
+    ],
+    "header_254": [
+      {
+        "supplier": "Adafruit",
+        "pn": "392",
+        "price": 4.95,
+        "pack": 10,
+        "url": "https://www.adafruit.com/product/392",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "note": "10 strips of 36 pins, 0.1 in pitch; each 3 pin header is broken off a strip; page read"
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rates": "hobby"
+    }
+  }
+}

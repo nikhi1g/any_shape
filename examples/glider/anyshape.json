@@ -1,0 +1,80 @@
+{
+  "name": "glider",
+  "root": "design:glider",
+  "gap": "A small fixed-wing plane, 800 mm span, foam-board wing on a printed fuselage, one motor, rudder and elevator on servos, under 250 g.",
+  "budget_usd": 120.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "base": {
+      "set": {},
+      "swap": {},
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    },
+    "span_900": {
+      "set": {
+        ".span": 900.0
+      },
+      "swap": {},
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    },
+    "carbon_gear_servos": {
+      "set": {},
+      "swap": {
+        "servo_elev": "sg92r",
+        "servo_rud": "sg92r"
+      },
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    }
+  },
+  "offers": {
+    "header_254": [
+      {
+        "supplier": "Amazon",
+        "price": 0.1,
+        "url": "https://www.amazon.com/s?k=2.54mm+pin+header",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "wire_16awg": [
+      {
+        "supplier": "Amazon",
+        "price": 0.5,
+        "url": "https://www.amazon.com/s?k=16+AWG+silicone+wire",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "wire_26awg": [
+      {
+        "supplier": "Amazon",
+        "price": 0.2,
+        "url": "https://www.amazon.com/s?k=26+AWG+silicone+wire",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rate_set": "hobby"
+    }
+  }
+}

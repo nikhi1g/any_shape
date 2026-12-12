@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/ui/">
+<meta name="anyshape-token" content="">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#22272e">
+<title>Any Shape</title>
+<link rel="stylesheet" href="core/theme.css">
+<link rel="stylesheet" href="shell/shell.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <aside id="left">
+    <section id="tree"></section>
+    <div class="split row" data-split="palette" data-min="80" data-max="600" data-default="160" data-dir="-1"></div>
+    <section id="palette"></section>
+  </aside>
+  <div class="split col" data-split="left" data-min="180" data-max="520" data-default="280" data-dir="1"></div>
+  <main id="viewport"></main>
+  <div class="split col" data-split="right" data-min="220" data-max="560" data-default="300" data-dir="-1"></div>
+  <aside id="inspector"></aside>
+  <div class="split row" data-split="bottom" data-min="28" data-max="700" data-default="220" data-dir="-1"></div>
+  <section id="bottom"></section>
+</div>
+</body>
+</html>

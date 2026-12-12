@@ -1,0 +1,47 @@
+{
+  "_doc": "Where to get a part made, by process. Order pages of online services, and a map search for local shops that sends no location (the map uses the viewer's own). Links are from the services' public sites; checked is the date a link was last opened by a script and status what it answered (403: the site refuses scripts; open it in a browser). No account, no quote request: a person uploads the files.",
+  "fdm": [
+    {"name": "Craftcloud", "url": "https://craftcloud3d.com/", "checked": "2026-12-12", "status": 403},
+    {"name": "JLC3DP", "url": "https://jlc3dp.com/3d-printing-quote", "checked": "2026-12-12", "status": 200},
+    {"name": "Xometry", "url": "https://www.xometry.com/quoting/home/", "checked": "2026-12-12", "status": 200}
+  ],
+  "sla": [
+    {"name": "JLC3DP", "url": "https://jlc3dp.com/3d-printing-quote", "checked": "2026-12-12", "status": 200},
+    {"name": "Craftcloud", "url": "https://craftcloud3d.com/", "checked": "2026-12-12", "status": 403},
+    {"name": "Protolabs", "url": "https://www.protolabs.com/services/3d-printing/", "checked": "2026-12-12", "status": 200}
+  ],
+  "sls": [
+    {"name": "JLC3DP", "url": "https://jlc3dp.com/3d-printing-quote", "checked": "2026-12-12", "status": 200},
+    {"name": "Craftcloud", "url": "https://craftcloud3d.com/", "checked": "2026-12-12", "status": 403},
+    {"name": "Protolabs", "url": "https://www.protolabs.com/services/3d-printing/", "checked": "2026-12-12", "status": 200}
+  ],
+  "cnc": [
+    {"name": "Xometry", "url": "https://www.xometry.com/quoting/home/", "checked": "2026-12-12", "status": 200},
+    {"name": "Protolabs", "url": "https://www.protolabs.com/services/cnc-machining/", "checked": "2026-12-12", "status": 200},
+    {"name": "JLCCNC", "url": "https://jlccnc.com/", "checked": "2026-12-12", "status": 200}
+  ],
+  "laser": [
+    {"name": "SendCutSend", "url": "https://sendcutsend.com/", "checked": "2026-12-12", "status": 200},
+    {"name": "OSH Cut", "url": "https://app.oshcut.com/", "checked": "2026-12-12", "status": 200},
+    {"name": "Ponoko", "url": "https://www.ponoko.com/", "checked": "2026-12-12", "status": 200}
+  ],
+  "sheet": [
+    {"name": "SendCutSend", "url": "https://sendcutsend.com/", "checked": "2026-12-12", "status": 200},
+    {"name": "OSH Cut", "url": "https://app.oshcut.com/", "checked": "2026-12-12", "status": 200},
+    {"name": "Protolabs", "url": "https://www.protolabs.com/services/sheet-metal-fabrication/", "checked": "2026-12-12", "status": 200}
+  ],
+  "pcb": [
+    {"name": "JLCPCB", "url": "https://jlcpcb.com/", "checked": "2026-12-12", "status": 200},
+    {"name": "PCBWay", "url": "https://www.pcbway.com/", "checked": "2026-12-12", "status": 200},
+    {"name": "OSH Park", "url": "https://oshpark.com/", "checked": "2026-12-12", "status": 200}
+  ],
+  "local": {
+    "fdm": "3d printing service", "sla": "3d printing service", "sls": "3d printing service",
+    "cnc": "machine shop", "laser": "laser cutting service", "sheet": "sheet metal fabrication", "pcb": "pcb manufacturer",
+    "url": "https://www.google.com/maps/search/{query}"
+  },
+  "files": {
+    "fdm": ["3mf", "stl"], "sla": ["stl"], "sls": ["stl"],
+    "cnc": ["step", "pdf"], "laser": ["dxf"], "sheet": ["step", "dxf"], "pcb": ["gerber", "drl"]
+  }
+}

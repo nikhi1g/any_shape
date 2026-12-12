@@ -1,0 +1,85 @@
+{
+  "name": "doorstop",
+  "root": "design:main",
+  "gap": "A door blows shut; I need a doorstop wedge that holds it open on a hard floor.",
+  "budget_usd": 5.0,
+  "shapes": {
+    "wedge_by_hand": {
+      "material": "TPU95A",
+      "process": "fdm",
+      "ports": {},
+      "ops": [
+        {
+          "id": "a1",
+          "op": "box",
+          "size": [
+            120,
+            40,
+            2
+          ]
+        },
+        {
+          "id": "a2",
+          "op": "wedge",
+          "size": [
+            120,
+            40,
+            23
+          ],
+          "pos": [
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "a3",
+          "op": "cylinder",
+          "d": 10,
+          "h": 60,
+          "pos": [
+            -49,
+            0,
+            -5
+          ],
+          "hole": true
+        },
+        {
+          "id": "a4",
+          "op": "fillet",
+          "r": 3,
+          "edges": "vertical"
+        }
+      ],
+      "seq": 4
+    }
+  },
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "by_hand": {
+      "set": {},
+      "swap": {
+        "": "by_hand:wedge_by_hand"
+      },
+      "pose": {},
+      "place": {}
+    },
+    "coded": {
+      "set": {},
+      "swap": {},
+      "pose": {},
+      "place": {}
+    }
+  },
+  "offers": {},
+  "settings": {
+    "fab": {
+      "rates": "hobby",
+      "rate_set": "hobby"
+    }
+  }
+}

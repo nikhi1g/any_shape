@@ -1,0 +1,659 @@
+{
+  "_doc": "Cost and process coefficients of anyshape.fab. Each is {v, unit, kind, src}. kind estimate means a typical value chosen from the basis in src, not a price read from a listing; read_on is the date a value was read from the page in src, null when it was not. Replace a value by setting settings.fab.rates.<process>.<set>.<name> in anyshape.json.",
+  "fdm": {
+    "hobby": {
+      "filament_usd_per_kg": {
+        "v": 25.49,
+        "unit": "USD/kg",
+        "kind": "datasheet",
+        "src": "docs/research/prices.md (scout, read 2026-12-12): Prusament PETG 1 kg spool, https://www.prusa3d.com/category/prusament-petg/",
+        "read_on": "2026-12-12"
+      },
+      "machine_usd_per_h": {
+        "v": 0.45,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "docs/research/prices.md (scout, read 2026-12-12): 80 W average while printing PLA (Prusa FAQ, datasheet) at 0.17 USD/kWh (assumed) is 0.014 USD/h; the rest is wear, an 800 USD printer over 2,500 h with 300 USD of parts: (800 + 300) / 2500 + 0.014 = 0.45",
+        "read_on": "2026-12-12"
+      },
+      "setup_usd": {
+        "v": 0.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "own printer: no setup charge",
+        "read_on": null
+      }
+    },
+    "service": {
+      "filament_usd_per_kg": {
+        "v": 60.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "University of Waterloo Rapid Prototyping Centre, PLA 0.06, PETG 0.07, TPU 95A 0.08 per g, no setup fee, read 2026-12-12 at https://uwaterloo.ca/rapid-prototyping-centre/3d-printing/fdm-materials-and-cost (the page moved; review N7); kind estimate because the page names no currency, likely CAD, and a cost-recovery lab is a floor for paid services",
+        "read_on": "2026-12-12"
+      },
+      "machine_usd_per_h": {
+        "v": 3.0,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "machine time share of online FDM quotes",
+        "read_on": null
+      },
+      "setup_usd": {
+        "v": 8.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "handling and per-part fee of online services; the order minimum is separate",
+        "read_on": null
+      }
+    },
+    "flow_mm3_per_s": {
+      "v": 6.2,
+      "unit": "mm3/s",
+      "kind": "estimate",
+      "src": "fitted 2026-12-12 to PrusaSlicer print times of five PLA parts (block, plate with hole, tube, bracket, cylinder) at 0.2 mm layers, 20 % infill, 2 perimeters: time = extruded volume / flow + surface area x surface_s_per_mm2, worst error 7 %; the slicer's own time replaces it when it ran",
+      "read_on": "2026-12-12"
+    },
+    "overhead_h": {
+      "v": 0.0,
+      "unit": "h",
+      "kind": "estimate",
+      "src": "heat-up is outside slicer times, and the fit above has no constant; add it here to count it",
+      "read_on": null
+    },
+    "surface_s_per_mm2": {
+      "v": 0.22,
+      "unit": "s/mm2",
+      "kind": "estimate",
+      "src": "fitted 2026-12-12 to PrusaSlicer print times of five PLA parts (block, plate with hole, tube, bracket, cylinder) at 0.2 mm layers, 20 % infill, 2 perimeters: time = extruded volume / flow + surface area x surface_s_per_mm2, worst error 7 %; the slicer's own time replaces it when it ran",
+      "read_on": "2026-12-12"
+    }
+  },
+  "sla": {
+    "hobby": {
+      "resin_usd_per_l": {
+        "v": 35.0,
+        "unit": "USD/l",
+        "kind": "estimate",
+        "src": "typical consumer standard resin, 1 kg bottle",
+        "read_on": null
+      },
+      "machine_usd_per_h": {
+        "v": 0.4,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "power, FEP film and tank wear of a consumer MSLA printer",
+        "read_on": null
+      },
+      "setup_usd": {
+        "v": 0.5,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "isopropyl alcohol and gloves per print",
+        "read_on": null
+      }
+    },
+    "service": {
+      "resin_usd_per_l": {
+        "v": 200.0,
+        "unit": "USD/l",
+        "kind": "estimate",
+        "src": "professional resin list prices near 150 USD/l plus service margin",
+        "read_on": null
+      },
+      "machine_usd_per_h": {
+        "v": 4.0,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "machine time share of online SLA quotes",
+        "read_on": null
+      },
+      "setup_usd": {
+        "v": 10.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "washing, curing and support removal per part",
+        "read_on": null
+      }
+    },
+    "layer_mm": {
+      "v": 0.05,
+      "unit": "mm",
+      "kind": "estimate",
+      "src": "common default layer height",
+      "read_on": null
+    },
+    "layer_s": {
+      "v": 9.0,
+      "unit": "s",
+      "kind": "estimate",
+      "src": "exposure plus peel per layer on MSLA printers, 7 to 12 s",
+      "read_on": null
+    },
+    "support_factor": {
+      "v": 1.2,
+      "unit": "",
+      "kind": "estimate",
+      "src": "supports and raft add 10 to 30 percent of resin",
+      "read_on": null
+    }
+  },
+  "sls": {
+    "service": {
+      "part_usd_per_cm3": {
+        "v": 0.26,
+        "unit": "USD/cm3",
+        "kind": "datasheet",
+        "src": "docs/research/prices.md (scout, read 2026-12-12): JLC3DP MJF PA12 0.275 USD/g from 2025-08-13 at 0.95 g/cm3, https://jlc3dp.com/blog/drastic-material-price-cuts-and-adjusted-post-processing-service-fees",
+        "read_on": "2026-12-12"
+      },
+      "box_usd_per_cm3": {
+        "v": 0.02,
+        "unit": "USD/cm3",
+        "kind": "estimate",
+        "src": "share of the build chamber taken by the part's bounding box",
+        "read_on": null
+      },
+      "setup_usd": {
+        "v": 3.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "post-processing fee per part; JLC3DP lists it separately from the per-gram price",
+        "read_on": null
+      }
+    },
+    "build_mm_per_h": {
+      "v": 12.0,
+      "unit": "mm/h",
+      "kind": "estimate",
+      "src": "build height rate of a compact SLS printer; parts share the build",
+      "read_on": null
+    }
+  },
+  "cnc": {
+    "hobby": {
+      "machine_usd_per_h": {
+        "v": 6.0,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "power, tooling and wear of a benchtop mill",
+        "read_on": null
+      },
+      "mrr_cm3_per_min": {
+        "v": 1.0,
+        "unit": "cm3/min",
+        "kind": "estimate",
+        "src": "aluminium roughing on a benchtop mill with a 6 mm end mill",
+        "read_on": null
+      },
+      "finish_cm2_per_min": {
+        "v": 3.0,
+        "unit": "cm2/min",
+        "kind": "estimate",
+        "src": "finishing pass coverage on a benchtop mill",
+        "read_on": null
+      },
+      "setup_h": {
+        "v": 0.5,
+        "unit": "h",
+        "kind": "estimate",
+        "src": "fixturing and zeroing per setup",
+        "read_on": null
+      },
+      "program_h": {
+        "v": 0.5,
+        "unit": "h",
+        "kind": "estimate",
+        "src": "CAM programming of a simple part",
+        "read_on": null
+      },
+      "stock_markup": {
+        "v": 1.0,
+        "unit": "",
+        "kind": "estimate",
+        "src": "stock bought at retail, no markup",
+        "read_on": null
+      }
+    },
+    "service": {
+      "machine_usd_per_h": {
+        "v": 80.0,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "docs/research/prices.md (scout, read 2026-12-12): 3-axis machine rates 35 to 120 USD/h, RapidDirect CNC milling cost guide, https://www.rapiddirect.com/blog/cnc-milling-cost-guide/",
+        "read_on": "2026-12-12"
+      },
+      "mrr_cm3_per_min": {
+        "v": 8.0,
+        "unit": "cm3/min",
+        "kind": "estimate",
+        "src": "aluminium roughing on a production VMC",
+        "read_on": null
+      },
+      "finish_cm2_per_min": {
+        "v": 15.0,
+        "unit": "cm2/min",
+        "kind": "estimate",
+        "src": "finishing pass coverage on a production VMC",
+        "read_on": null
+      },
+      "setup_h": {
+        "v": 0.5,
+        "unit": "h",
+        "kind": "estimate",
+        "src": "fixturing and zeroing per setup",
+        "read_on": null
+      },
+      "program_h": {
+        "v": 1.0,
+        "unit": "h",
+        "kind": "estimate",
+        "src": "CAM programming and first-article check of a simple part",
+        "read_on": null
+      },
+      "stock_markup": {
+        "v": 1.5,
+        "unit": "",
+        "kind": "estimate",
+        "src": "shop handling margin on material",
+        "read_on": null
+      }
+    },
+    "learning_rate": {
+      "v": 0.9,
+      "unit": "",
+      "kind": "estimate",
+      "src": "cutting time per part falls to this share with each doubling of identical parts (Wright, Factors affecting the cost of airplanes, J. Aeronautical Sciences 3(4), 1936, cumulative average); machining is commonly tabulated at 90 to 95 % (NASA learning curve guidance). At 1,000 parts it gives cutting at 0.35 of the first, which puts a simple aluminium part near RapidDirect's 9.05 USD each (docs/research/prices.md)",
+      "read_on": null
+    },
+    "stock_margin_mm": {
+      "v": 3.0,
+      "unit": "mm",
+      "kind": "estimate",
+      "src": "facing allowance on each side of the bounding box",
+      "read_on": null
+    },
+    "stock_usd_per_kg": {
+      "aluminium": {
+        "v": 15.7,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "docs/research/prices.md (scout, read 2026-12-12): 6061 block 6 x 6 x 1 in for 25 USD (RapidDirect), 590 cm3 at 2.70 g/cm3",
+        "read_on": "2026-12-12"
+      },
+      "steel": {
+        "v": 6.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "1018 or A36 bar in small cut lengths",
+        "read_on": null
+      },
+      "stainless": {
+        "v": 15.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "304 bar in small cut lengths",
+        "read_on": null
+      },
+      "brass": {
+        "v": 25.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "C360 bar in small cut lengths",
+        "read_on": null
+      },
+      "plastic": {
+        "v": 20.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "POM, ABS or nylon plate in small pieces",
+        "read_on": null
+      },
+      "wood": {
+        "v": 6.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "hardwood or plywood blanks",
+        "read_on": null
+      },
+      "copper": {
+        "v": 14.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "C110 bar in small cut lengths",
+        "read_on": null
+      },
+      "titanium": {
+        "v": 60.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "grade 5 bar in small cut lengths",
+        "read_on": null
+      },
+      "composite": {
+        "v": 60.0,
+        "unit": "USD/kg",
+        "kind": "estimate",
+        "src": "carbon fibre or FR4 plate in small pieces",
+        "read_on": null
+      }
+    }
+  },
+  "laser": {
+    "hobby": {
+      "machine_usd_per_h": {
+        "v": 3.0,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "power, tube and optics wear of a 40 to 100 W CO2 laser",
+        "read_on": null
+      },
+      "cut_mm_per_s": {
+        "v": 12.0,
+        "unit": "mm/s",
+        "kind": "estimate",
+        "src": "3 mm plywood or acrylic on a 60 W CO2 laser",
+        "read_on": null
+      },
+      "pierce_s": {
+        "v": 0.5,
+        "unit": "s",
+        "kind": "estimate",
+        "src": "CO2 pierce in 3 mm sheet",
+        "read_on": null
+      },
+      "setup_usd": {
+        "v": 0.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "own laser",
+        "read_on": null
+      },
+      "part_usd": {
+        "v": 0.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "own laser: no per-part charge",
+        "read_on": null
+      },
+      "material_markup": {
+        "v": 1.0,
+        "unit": "",
+        "kind": "estimate",
+        "src": "sheet bought at retail",
+        "read_on": null
+      }
+    },
+    "service": {
+      "machine_usd_per_h": {
+        "v": 90.0,
+        "unit": "USD/h",
+        "kind": "estimate",
+        "src": "fiber laser shop rate",
+        "read_on": null
+      },
+      "cut_mm_per_s": {
+        "v": 40.0,
+        "unit": "mm/s",
+        "kind": "estimate",
+        "src": "fiber laser in 1.5 to 3 mm steel or aluminium",
+        "read_on": null
+      },
+      "pierce_s": {
+        "v": 0.3,
+        "unit": "s",
+        "kind": "estimate",
+        "src": "fiber laser pierce in thin sheet",
+        "read_on": null
+      },
+      "setup_usd": {
+        "v": 2.09,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "per order or batch; fitted to SendCutSend 5052 0.250 in 4 x 2 in: 7.23 USD at q 1, 5.16 USD each at q 100 (docs/research/prices.md, read 2026-12-12): setup/q + v gives setup 2.09, v 5.14",
+        "read_on": "2026-12-12"
+      },
+      "part_usd": {
+        "v": 3.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "per part handling, with material_markup and cutting making up v; fitted to SendCutSend 5052 0.250 in 4 x 2 in: 7.23 USD at q 1, 5.16 USD each at q 100 (docs/research/prices.md, read 2026-12-12): setup/q + v gives setup 2.09, v 5.14",
+        "read_on": "2026-12-12"
+      },
+      "material_markup": {
+        "v": 3.0,
+        "unit": "",
+        "kind": "estimate",
+        "src": "service price of sheet over raw stock; fitted to SendCutSend 5052 0.250 in 4 x 2 in: 7.23 USD at q 1, 5.16 USD each at q 100 (docs/research/prices.md, read 2026-12-12): setup/q + v gives setup 2.09, v 5.14",
+        "read_on": "2026-12-12"
+      }
+    },
+    "sheet_margin_mm": {
+      "v": 5.0,
+      "unit": "mm",
+      "kind": "estimate",
+      "src": "spacing between nested parts",
+      "read_on": null
+    },
+    "sheet_usd_per_m2_per_mm": {
+      "plastic": {
+        "v": 12.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "cast acrylic sheet, about 36 USD/m2 at 3 mm",
+        "read_on": null
+      },
+      "wood": {
+        "v": 4.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "laser plywood, about 12 USD/m2 at 3 mm",
+        "read_on": null
+      },
+      "steel": {
+        "v": 12.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "mild steel sheet at about 1.5 USD/kg, 7.85 kg/(m2 mm)",
+        "read_on": null
+      },
+      "stainless": {
+        "v": 35.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "304 sheet at about 4.5 USD/kg",
+        "read_on": null
+      },
+      "aluminium": {
+        "v": 15.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "5052 sheet at about 5.5 USD/kg, 2.7 kg/(m2 mm)",
+        "read_on": null
+      },
+      "brass": {
+        "v": 70.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "brass sheet at about 8 USD/kg",
+        "read_on": null
+      },
+      "copper": {
+        "v": 125.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "copper sheet at about 14 USD/kg, 8.96 kg/(m2 mm)",
+        "read_on": null
+      },
+      "titanium": {
+        "v": 265.0,
+        "unit": "USD/(m2 mm)",
+        "kind": "estimate",
+        "src": "grade 5 sheet at about 60 USD/kg, 4.43 kg/(m2 mm)",
+        "read_on": null
+      }
+    },
+    "kerf_mm": {
+      "v": 0.2,
+      "unit": "mm",
+      "kind": "estimate",
+      "src": "CO2 laser in 3 mm sheet, 0.1 to 0.3 mm",
+      "read_on": null
+    },
+    "ref_thickness_mm": {
+      "v": 3.0,
+      "unit": "mm",
+      "kind": "estimate",
+      "src": "cut_mm_per_s is for this thickness; speed scales as ref/t, capped at 4x either way (cutting speed falls roughly inversely with thickness)",
+      "read_on": null
+    }
+  },
+  "sheet": {
+    "bend_usd": {
+      "hobby": {
+        "v": 0.0,
+        "unit": "USD",
+        "kind": "estimate",
+        "src": "bent by hand in a vise or brake",
+        "read_on": null
+      },
+      "service": {
+        "v": 2.0,
+        "unit": "USD",
+        "kind": "datasheet",
+        "src": "docs/research/prices.md (scout, read 2026-12-12): SendCutSend bending, about 2 USD per part, https://sendcutsend.com/blog/4-ways-to-save-money-on-your-sendcutsend-order/",
+        "read_on": "2026-12-12"
+      }
+    },
+    "bend_s": {
+      "v": 30.0,
+      "unit": "s",
+      "kind": "estimate",
+      "src": "one bend on a press brake, handling included",
+      "read_on": null
+    }
+  },
+  "density_g_cm3": {
+    "PLA": {
+      "v": 1.24,
+      "kind": "datasheet",
+      "src": "NatureWorks Ingeo 4043D technical data sheet"
+    },
+    "PETG": {
+      "v": 1.27,
+      "kind": "datasheet",
+      "src": "Eastman Eastar 6763 data sheet"
+    },
+    "ABS": {
+      "v": 1.04,
+      "kind": "datasheet",
+      "src": "typical ABS, e.g. INEOS Terluran GP-22 data sheet"
+    },
+    "ASA": {
+      "v": 1.07,
+      "kind": "datasheet",
+      "src": "typical ASA, e.g. INEOS Luran S 777K data sheet"
+    },
+    "TPU": {
+      "v": 1.21,
+      "kind": "estimate",
+      "src": "typical 95A TPU filament"
+    },
+    "PA12": {
+      "v": 0.95,
+      "kind": "datasheet",
+      "src": "EOS PA 2200 laser-sintered part density 0.93 to 0.95"
+    },
+    "nylon": {
+      "v": 1.14,
+      "kind": "estimate",
+      "src": "PA6 and PA66 1.13 to 1.15"
+    },
+    "resin": {
+      "v": 1.15,
+      "kind": "estimate",
+      "src": "cured standard photopolymer, 1.1 to 1.2"
+    },
+    "POM": {
+      "v": 1.41,
+      "kind": "datasheet",
+      "src": "Delrin 150 product data sheet"
+    },
+    "acrylic": {
+      "v": 1.19,
+      "kind": "datasheet",
+      "src": "PMMA cast sheet data sheets"
+    },
+    "aluminium": {
+      "v": 2.7,
+      "kind": "datasheet",
+      "src": "6061-T6, ASM Aerospace Specification Metals data"
+    },
+    "steel": {
+      "v": 7.85,
+      "kind": "datasheet",
+      "src": "carbon steel, MatWeb AISI 1018"
+    },
+    "stainless": {
+      "v": 8.0,
+      "kind": "datasheet",
+      "src": "304, MatWeb"
+    },
+    "brass": {
+      "v": 8.5,
+      "kind": "datasheet",
+      "src": "C360, MatWeb"
+    },
+    "plywood": {
+      "v": 0.68,
+      "kind": "estimate",
+      "src": "birch plywood 0.6 to 0.75"
+    },
+    "wood": {
+      "v": 0.7,
+      "kind": "estimate",
+      "src": "common hardwoods 0.6 to 0.8"
+    }
+  },
+  "fdm_material": {
+    "PLA": {
+      "nozzle_c": 215,
+      "bed_c": 60
+    },
+    "PETG": {
+      "nozzle_c": 240,
+      "bed_c": 85
+    },
+    "ABS": {
+      "nozzle_c": 255,
+      "bed_c": 100
+    },
+    "ASA": {
+      "nozzle_c": 260,
+      "bed_c": 105
+    },
+    "TPU": {
+      "nozzle_c": 230,
+      "bed_c": 50
+    },
+    "nylon": {
+      "nozzle_c": 260,
+      "bed_c": 90
+    },
+    "_src": "printer vendor default filament profiles (estimate)"
+  },
+  "pcb": {
+    "_doc": "a bare board from an online board service: an order of at least min_qty boards; small two-layer boards at a flat price, larger or more layers by area",
+    "min_qty": {"v": 5, "unit": "boards", "kind": "datasheet", "src": "docs/research/prices.md (scout, read 2026-12-12): JLCPCB, 2 USD for 5 boards, https://jlcpcb.com/help/article/How-do-I-place-an-order", "read_on": "2026-12-12"},
+    "small_order_usd": {"v": 2.0, "unit": "USD", "kind": "datasheet", "src": "docs/research/prices.md (scout, read 2026-12-12): JLCPCB, 5 boards of 1 or 2 layers up to 100 x 100 mm, https://jlcpcb.com/help/article/How-do-I-place-an-order", "read_on": "2026-12-12"},
+    "small_mm": {"v": 100.0, "unit": "mm", "kind": "datasheet", "src": "the same: up to 100 x 100 mm", "read_on": "2026-12-12"},
+    "usd_per_cm2": {"v": 0.02, "unit": "USD/cm2 per board and layer pair", "kind": "estimate", "src": "2 USD for 5 boards of 100 cm2 is 0.004 USD/cm2 at the promotional price; larger boards are priced up to about five times that (estimate, not read)", "read_on": null},
+    "shipping_usd": {"v": 10.0, "unit": "USD", "kind": "estimate", "src": "economy shipping of a small board order (estimate, not read; the service shows it at checkout)", "read_on": null}
+  },
+  "order_min_usd": {
+    "_doc": "smallest order a service takes, per process, with service rates: an order below it is billed at it. Processes not listed have none read.",
+    "laser": {"v": 29.0, "unit": "USD", "kind": "datasheet", "src": "docs/research/prices.md (scout, read 2026-12-12): SendCutSend 5052 order minimum from 29 USD, https://sendcutsend.com/5052-aluminum/", "read_on": "2026-12-12"},
+    "sheet": {"v": 29.0, "unit": "USD", "kind": "estimate", "src": "the laser minimum (bent parts are cut first); bend orders near 19 USD, docs/research/prices.md, https://sendcutsend.com/blog/4-ways-to-save-money-on-your-sendcutsend-order/", "read_on": "2026-12-12"},
+    "cnc": {"v": 100.0, "unit": "USD", "kind": "estimate", "src": "docs/research/prices.md (scout, read 2026-12-12): Protolabs, CNC 'can start around 100 USD', https://www.protolabs.com/help-center/pricing-and-payment-options/", "read_on": "2026-12-12"}
+  }
+}

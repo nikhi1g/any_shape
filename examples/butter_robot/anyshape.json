@@ -1,0 +1,159 @@
+{
+  "name": "butter_robot",
+  "root": "design:butter_robot",
+  "gap": "A small robot that passes the butter: it drives across a table, carries a butter dish, and has a camera.",
+  "budget_usd": 120.0,
+  "shapes": {
+    "fence": {
+      "material": "PETG",
+      "process": "fdm",
+      "ports": {},
+      "ops": [
+        {
+          "id": "a1",
+          "op": "box",
+          "size": [
+            200,
+            110,
+            8
+          ]
+        },
+        {
+          "id": "a2",
+          "op": "box",
+          "size": [
+            194,
+            104,
+            8
+          ],
+          "hole": true
+        }
+      ],
+      "seq": 2
+    }
+  },
+  "add": {
+    "": [
+      {
+        "name": "fence",
+        "use": "shape:fence",
+        "pos": [
+          -10,
+          0,
+          74
+        ]
+      }
+    ]
+  },
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {
+    "baseline": {
+      "set": {},
+      "swap": {},
+      "pose": {},
+      "place": {},
+      "shapes": {},
+      "add": {}
+    }
+  },
+  "offers": {
+    "wheel_65mm": [
+      {
+        "supplier": "Adafruit",
+        "price": 1.5,
+        "pn": "3766",
+        "url": "https://www.adafruit.com/product/3766",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "pack": 1
+      }
+    ],
+    "lipo_2s_1000": [
+      {
+        "supplier": "SparkFun",
+        "price": 16.95,
+        "pn": "PRT-11855",
+        "url": "https://www.sparkfun.com/lithium-ion-battery-1000mah-7-4v.html",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "pack": 1
+      }
+    ],
+    "vl53l0x": [
+      {
+        "supplier": "Adafruit",
+        "price": 14.95,
+        "pn": "3317",
+        "url": "https://www.adafruit.com/product/3317",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "pack": 1
+      }
+    ],
+    "esp32_cam": [
+      {
+        "supplier": "Aideepen",
+        "price": 12.34,
+        "url": "https://hackster.io/products/buy/82231",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "motor_driver_l298n": [
+      {
+        "supplier": "eBay",
+        "price": 3.38,
+        "pn": "401215696888",
+        "url": "https://www.ebay.com/itm/401215696888",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "jst_ph_1": [
+      {
+        "supplier": "Adafruit",
+        "price": 0.75,
+        "pn": "3814",
+        "url": "https://www.adafruit.com/product/3814",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "ptc_fuse": [
+      {
+        "supplier": "DigiKey",
+        "price": 0.59,
+        "pn": "MF-R400",
+        "url": "https://www.digikey.com/en/products/detail/bourns-inc/MF-R400/259976",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ],
+    "jst_ph_6": [
+      {
+        "supplier": "Pololu",
+        "price": 3.23,
+        "url": "https://www.pololu.com/category/361/6-pin-jst-ph-style-cables",
+        "date": "2026-12-12",
+        "note": "low end of the 6-pin cable range in a search result",
+        "kind": "estimate",
+        "pack": 1
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rates": "hobby"
+    },
+    "sim": {
+      "decel": 2000
+    }
+  }
+}

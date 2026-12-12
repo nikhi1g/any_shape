@@ -1,0 +1,15 @@
+{
+  "name": "parking_drone_cold",
+  "root": "design:parking_drone_cold",
+  "gap": "a drone which weighs 250 grams and has a camera on it because the purpose of it is to look at parking lots to see which are available",
+  "budget_usd": 350.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {},
+  "settings": {}
+}

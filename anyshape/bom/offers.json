@@ -1,0 +1,2667 @@
+{
+ "meta": {
+  "doc": "Offers by catalog key. price is USD for `pack` units; breaks are [min packs, USD per pack]. kind datasheet: read from the listing at url on date. kind estimate: from a search result, a page with conflicting figures, or general knowledge with no page read (url is then a store search, date the day it was written), not confirmed on the listing; the note says which. Prices exclude shipping and tax. Keys are the catalog's; alternates name stand-ins; wire_<awg>awg, blade_fuse, ptc_fuse, jst_ph_<pins> and mr30 are harness keys.",
+  "read": "2026-12-12"
+ },
+ "alternates": {
+  "sg90": [
+   "sg92r"
+  ],
+  "arduino_uno": [
+   "metro_328"
+  ],
+  "gps_neo_m8n": [
+   "gps_pa1616s"
+  ],
+  "nema23": [
+   "nema23_76"
+  ],
+  "lipo_1s_450": [
+   "lipo_1s_500"
+  ],
+  "buck_converter": [
+   "pololu_d24v50f5"
+  ],
+  "relay_module_1ch": [
+   "adafruit_stemma_relay"
+  ],
+  "stepper_driver_tmc2209": [
+   "adafruit_tmc2209_breakout"
+  ],
+  "mpu6050": [
+   "adafruit_mpu6050_3886"
+  ],
+  "actuator_50mm": [
+   "glideforce_lact2p_12v_20"
+  ],
+  "actuator_100mm": [
+   "glideforce_lact4_12v_20"
+  ]
+ },
+ "offers": {
+  "2020_extrusion": [
+   {
+    "supplier": "Misumi",
+    "pn": "KHFS5-2020-1000",
+    "price": 4.7,
+    "url": "https://us.misumi-ec.com/vona2/result/?Keyword=HFS5-2020",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "fixed 1000 mm bar; per-metre rate from an undated third-party sheet",
+    "stock_mm": 1000
+   }
+  ],
+  "2040_extrusion": [
+   {
+    "supplier": "eBay",
+    "pn": "2040 1000 mm black",
+    "price": 36.95,
+    "url": "https://www.ebay.com/itm/323374089217",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "one 1000 mm 2040 rail; from a search result",
+    "stock_mm": 1000
+   },
+   {
+    "supplier": "VEVOR",
+    "pn": "2040 1000 mm 5-pack",
+    "price": 59.9,
+    "pack": 5,
+    "url": "https://www.vevor.com/linear-guide-rail-c_10531/5pcs-39-4-in-1000-mm-t-slot-2040-aluminum-extrusion-anodized-linear-rail-p_010499347891",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "five 1000 mm 2040 T-slot rails; from a search result",
+    "stock_mm": 1000
+   }
+  ],
+  "6000zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6000zz-10x26x8-shielded-bearing-pack-of-10",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6000zz-10x26x8-shielded-bearing-pack-of-10",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6000ZZ 10x26x8; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6001zz": [
+   {
+    "supplier": "VXB",
+    "pn": "pack-of-10-6001zz-12x28x8-shielded-ball-beari",
+    "price": 29.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/pack-of-10-6001zz-12x28x8-shielded-ball-beari",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6001ZZ 12x28x8; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6002zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6002zz-15x32x9-shielded-15mm-bore-bearing-pac",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6002zz-15x32x9-shielded-15mm-bore-bearing-pac",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6002ZZ 15x32x9; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6004zz": [
+   {
+    "supplier": "VXB",
+    "pn": "shop-grade-6004zz-deep-groove-ball-bearings-with-d",
+    "price": 57.95,
+    "pack": 10,
+    "url": "https://vxb.com/products/shop-grade-6004zz-deep-groove-ball-bearings-with-d",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6004ZZ 20x42x12, 10-piece kit; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "608zz": [
+   {
+    "supplier": "Walmart",
+    "pn": "Uxcell 608ZZ 10-pack",
+    "price": 12.49,
+    "pack": 10,
+    "url": "https://www.walmart.com/ip/Uxcell-608ZZ-Deep-Groove-Ball-Bearings-8x22x7mm-Chrome-Steel-ABEC3-Z3-10-Pack/5050494622",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "from a search result, listing not opened"
+   },
+   {
+    "supplier": "VXB",
+    "pn": "1111-3020",
+    "price": 9.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/10-pack-608zz-bearing-8x22x7-sealed-ball-bearings",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "608ZZ 8x22x7; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6200zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6200zz-10x30x9-shielded-bearing-pack-of-10",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6200zz-10x30x9-shielded-bearing-pack-of-10",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6200ZZ 10x30x9; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6201zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6201zz-12x32x10-shielded-bearing-pack-of-10",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6201zz-12x32x10-shielded-bearing-pack-of-10",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6201ZZ 12x32x10; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6202zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6202zz-15x35x11-shielded-bearing-pack-of-10",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6202zz-15x35x11-shielded-bearing-pack-of-10",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6202ZZ 15x35x11; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6203zz": [
+   {
+    "supplier": "VXB",
+    "pn": "10-pack-6203zz-bearing-premium-ball-bearing",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/10-pack-6203zz-bearing-premium-ball-bearing",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6203ZZ 17x40x12; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6204zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6204zz-20x47x14-shielded-bearing-pack-of-10",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6204zz-20x47x14-shielded-bearing-pack-of-10",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6204ZZ 20x47x14; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "623zz": [
+   {
+    "supplier": "VXB",
+    "pn": "623zz-10-bearing-shielded-3x10x4-miniature",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/623zz-10-bearing-shielded-3x10x4-miniature",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "623ZZ 3x10x4; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "625zz": [
+   {
+    "supplier": "Zoro",
+    "pn": "Nachi 625ZZ",
+    "price": 8.58,
+    "pack": 2,
+    "url": "https://zoro.com/nachi-600-miniature-series-ball-brg-625zz/i/G209116059",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "625ZZ 5x16x5, sold in twos at 4.29 each; from a search result, listing not opened"
+   }
+  ],
+  "6800zz": [
+   {
+    "supplier": "VXB",
+    "pn": "6800zz-10x19x5-shielded-10mm-bore-bearing-pac",
+    "price": 29.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/6800zz-10x19x5-shielded-10mm-bore-bearing-pac",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6800ZZ 10x19x5; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "6804zz": [
+   {
+    "supplier": "VXB",
+    "pn": "10-pack-6804zz-bearings",
+    "price": 39.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/10-pack-6804zz-bearings",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6804ZZ 20x32x7; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "688zz": [
+   {
+    "supplier": "VXB",
+    "pn": "10-pack-micro-skate-bearing-688zz-8x16x5mm-sh",
+    "price": 29.99,
+    "pack": 10,
+    "url": "https://vxb.com/products/10-pack-micro-skate-bearing-688zz-8x16x5mm-sh",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "688ZZ 8x16x5; 10-pack; the page shows a regular and a higher sale price in conflict, the regular is recorded"
+   }
+  ],
+  "8020_1010": [
+   {
+    "supplier": "Steiner Electric",
+    "pn": "1010-120",
+    "price": 43.2,
+    "stock_mm": 3048,
+    "url": "https://www.steinerelectric.com/Catalog/Marketing-Categories/80-20-Extrusions-Factory-Stock-Lengths-Campaign/80-20-1-X-1-Extrusion-Campaign/80-20-1010-120-1-X-1-T-SLOTTED-EXTRUSION-120-BAR-1277375",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "1 x 1 in, 120 in stock bar; 80/20 price from a search excerpt in docs/research/frames.md, listing not opened"
+   }
+  ],
+  "8020_1020": [
+   {
+    "supplier": "Steiner Electric",
+    "pn": "1020-72",
+    "price": 44.64,
+    "stock_mm": 1828.8,
+    "url": "https://www.steinerelectric.com/Catalog/80-20-T-Slotted-Framing-And-Components/T-Slotted-Profiles/Fractional-T-Slotted-Profiles/1-00-X-2-00-T-Slotted-Profile-Six-Open-T-Slots1020/80-20-1020-72-1-X-2-T-SLOTTED-EXTRUSION-72-BAR-1213312",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "1 x 2 in, 72 in stock bar; 80/20 price from a search excerpt in docs/research/frames.md, listing not opened"
+   },
+   {
+    "supplier": "Steiner Electric",
+    "pn": "1020-120",
+    "price": 90.0,
+    "stock_mm": 3048,
+    "url": "https://www.steinerelectric.com/Product/80-20-1020-120-1-X-2-T-SLOTTED-EXTRUSION-120-BAR-1361079",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "1 x 2 in, 120 in stock bar; 80/20 price from a search excerpt in docs/research/frames.md, listing not opened"
+   }
+  ],
+  "adafruit_mpu6050_3886": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3886",
+    "price": 12.95,
+    "breaks": [
+     [
+      10,
+      11.66
+     ],
+     [
+      100,
+      10.36
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3886",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "MPU-6050 6-DoF accel and gyro, STEMMA QT; out of stock when read; not the mpu6050 catalog entry itself, a stand-in for it"
+   }
+  ],
+  "adafruit_stemma_relay": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4409",
+    "price": 6.95,
+    "breaks": [
+     [
+      10,
+      6.26
+     ],
+     [
+      100,
+      5.56
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/4409",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "STEMMA non-latching mini relay, JST PH; not the relay_module_1ch catalog entry itself, a stand-in for it"
+   }
+  ],
+  "adafruit_tmc2209_breakout": [
+   {
+    "supplier": "Adafruit",
+    "pn": "6121",
+    "price": 8.95,
+    "breaks": [
+     [
+      10,
+      8.06
+     ],
+     [
+      100,
+      7.16
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/6121",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "TMC2209 stepper driver breakout; out of stock when read; not the stepper_driver_tmc2209 catalog entry itself, a stand-in for it"
+   }
+  ],
+  "arduino_mega": [
+   {
+    "supplier": "Adafruit",
+    "pn": "191",
+    "price": 39.95,
+    "url": "https://www.adafruit.com/product/191",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Arduino Mega 2560 R3; marked no longer stocked when read"
+   }
+  ],
+  "arduino_nano": [
+   {
+    "supplier": "DigiKey",
+    "pn": "A000005",
+    "price": 25.7,
+    "breaks": [
+     [
+      250,
+      21.97
+     ]
+    ],
+    "url": "https://www.digikey.com/en/products/detail/arduino/A000005/2638989",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "Arduino Nano, ATmega328; from a search result, listing not opened"
+   }
+  ],
+  "ball_caster": [
+   {
+    "supplier": "Pololu",
+    "pn": "954",
+    "price": 5.49,
+    "breaks": [
+     [
+      5,
+      5.05
+     ],
+     [
+      25,
+      4.65
+     ],
+     [
+      100,
+      4.28
+     ]
+    ],
+    "url": "https://www.pololu.com/product/954",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "ball caster with 3/4 in plastic ball"
+   }
+  ],
+  "barrel_5_5x2_1": [
+   {
+    "supplier": "Adafruit",
+    "pn": "369",
+    "price": 2.0,
+    "breaks": [
+     [
+      10,
+      1.8
+     ],
+     [
+      100,
+      1.6
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/369",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "male DC 2.1 mm plug to screw terminal; the listing does not state the 5.5 mm outer size"
+   }
+  ],
+  "blade_fuse": [
+   {
+    "supplier": "Newegg",
+    "pn": "2CS-00EC-00001",
+    "price": 8.91,
+    "pack": 100,
+    "url": "https://www.newegg.com/jacobsparts-fuses-b-fuses-kit/p/2CS-00EC-00001",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "ATC/ATO assorted kit, ten each of 2 to 35 A; one kit covers up to ten of each rating; from a search result"
+   }
+  ],
+  "bme280": [
+   {
+    "supplier": "Adafruit",
+    "pn": "BME280 breakout",
+    "price": 14.95,
+    "pack": 1,
+    "url": "https://www.adafruit.com/search?q=BME280",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "bno055": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4646",
+    "price": 29.95,
+    "breaks": [
+     [
+      10,
+      26.96
+     ],
+     [
+      100,
+      23.96
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/4646",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "BNO055 9-DOF orientation IMU, STEMMA QT"
+   }
+  ],
+  "buck_converter": [
+   {
+    "supplier": "ProtoSupplies",
+    "pn": "PWR-2",
+    "price": 1.59,
+    "url": "https://protosupplies.com/product/lm2596s-adjustable-dc-dc-step-down-module/",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "LM2596S adjustable step-down module, 1.25 to 35 V out, 1.5 A continuous and 2 A short-term (the page)"
+   }
+  ],
+  "buck_converter_5v": [
+   {
+    "supplier": "ProtoSupplies",
+    "pn": "PWR-2",
+    "price": 1.59,
+    "url": "https://protosupplies.com/product/lm2596s-adjustable-dc-dc-step-down-module/",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "the adjustable LM2596S module; its trimmer is set to 5 V by the person; 1.5 A continuous (the page)"
+   }
+  ],
+  "caster_100mm": [
+   {
+    "supplier": "Home Depot",
+    "pn": "Everbilt 49480",
+    "price": 18.47,
+    "url": "https://homedepot.com/p/Everbilt-4-in-Black-Soft-Rubber-and-Steel-Swivel-Plate-Caster-with-225-lbs-Load-Rating-49480/203661067",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "4 in soft rubber swivel plate caster, 225 lb; from a search result, listing not opened"
+   }
+  ],
+  "dc_jack_panel": [
+   {
+    "supplier": "Adafruit",
+    "pn": "610",
+    "price": 2.95,
+    "breaks": [
+     [
+      10,
+      2.66
+     ],
+     [
+      100,
+      2.36
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/610",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "panel mount 2.1 mm DC barrel jack"
+   }
+  ],
+  "drv8833": [
+   {
+    "supplier": "Adafruit",
+    "pn": "DRV8833 breakout",
+    "price": 4.95,
+    "pack": 1,
+    "url": "https://www.adafruit.com/search?q=DRV8833",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "ds18b20": [
+   {
+    "supplier": "Mouser",
+    "pn": "DS18B20+",
+    "price": 6.59,
+    "url": "https://www.mouser.com/ProductDetail/Analog-Devices-Maxim-Integrated/DS18B20+?qs=7H2Jq%2ByxpJKegCKabDbglA%3D%3D",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "DS18B20+ in TO-92, price for one and in stock from a search result, listing not opened",
+    "pack": 1
+   },
+   {
+    "supplier": "DigiKey",
+    "pn": "DS18B20+",
+    "price": 6.93,
+    "url": "https://www.digikey.com/product-detail/en/maxim-integrated/DS18B20+/DS18B20+-ND/956983",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "DS18B20+ in TO-92, price for one and in stock from a search result, listing not opened",
+    "pack": 1
+   },
+   {
+    "supplier": "Amazon",
+    "pn": "DS18B20 waterproof probe 5-pack",
+    "price": 11.0,
+    "pack": 5,
+    "url": "https://www.amazon.com/s?k=DS18B20+waterproof+probe",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; a sensor in a steel probe on a cable, not the bare TO-92",
+    "params": {
+     "form": "probe"
+    }
+   }
+  ],
+  "ds3218": [
+   {
+    "supplier": "Walmart",
+    "pn": "DS3218MG, item 17349050255",
+    "price": 19.58,
+    "url": "https://www.walmart.com/ip/Alloy-DS3218MG-High-Torque-20KG-Digital-Servo-for-1-10-1-8-RC-Car-Mechanical-Arm-Remote-Control-TAPDRA-Spare-Part/17349050255",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "DS3218MG 20 kg metal gear servo, brand TAPDRA on a marketplace, seller not shown; price and in stock from a search result, the page refuses to be read",
+    "pack": 1
+   },
+   {
+    "supplier": "RCDrone",
+    "pn": "DS3218",
+    "price": 14.81,
+    "url": "https://rcdrone.top/products/dsservo-ds3218-digital-servo",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "DS3218 20 kg digital servo, sale price; from a search result, listing not opened"
+   }
+  ],
+  "dupont_1x4": [
+   {
+    "supplier": "Pololu",
+    "pn": "1903",
+    "price": 1.94,
+    "pack": 10,
+    "breaks": [
+     [
+      5,
+      1.78
+     ],
+     [
+      25,
+      1.64
+     ],
+     [
+      100,
+      1.51
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1903",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "0.1 in (2.54 mm) crimp connector housing 1x4-pin, 10-pack; crimp pins sold apart; read on the listing"
+   }
+  ],
+  "emergency_stop": [
+   {
+    "supplier": "AutomationDirect",
+    "pn": "GCX3131",
+    "price": 10.5,
+    "url": "https://automationdirect.com/adc/overview/catalog/pushbuttons_-z-_switches_-z-_indicators/emergency_stop_pushbuttons",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "22 mm twist-to-release e-stop, starting price; from a search result, listing not opened"
+   },
+   {
+    "supplier": "Zoro",
+    "pn": "Dayton 30G258",
+    "price": 21.69,
+    "url": "https://www.zoro.com/dayton-emergency-stop-push-button-22-mm-1no1nc-red-30g258/i/G4985592",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "22 mm e-stop 1NO/1NC; from a search result, listing not opened"
+   }
+  ],
+  "esc_30a": [
+   {
+    "supplier": "Walmart",
+    "pn": "SimonK 30A 6-pack",
+    "price": 31.04,
+    "pack": 6,
+    "url": "https://www.walmart.com/ip/14723219472",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "SimonK 30A ESC with 2 A BEC, six; from a search result"
+   },
+   {
+    "supplier": "Amazon",
+    "pn": "30A brushless ESC, single",
+    "price": 12.99,
+    "pack": 1,
+    "url": "https://www.amazon.com/s?k=30A+brushless+ESC",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "esp32_cam": [
+   {
+    "supplier": "Aideepen",
+    "price": 12.34,
+    "url": "https://hackster.io/products/buy/82231",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "recorded by examples/butter_robot"
+   },
+   {
+    "supplier": "Walmart, third-party seller",
+    "price": 11.3,
+    "url": "https://www.walmart.com/ip/ESP32-CAM-Development-Board-ESP-32S-WiFi-Multi-Function-Module-with-OV2640-Module-WIFI-Bluetooth-Module/16506457628",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "ESP32-CAM with OV2640; price from a search result, page not opened; recorded by examples/pan_tilt_camera"
+   }
+  ],
+  "esp32_devkitc": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3269",
+    "price": 15.0,
+    "url": "https://www.adafruit.com/product/3269",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Espressif ESP32 development board, developer edition"
+   }
+  ],
+  "esp32_feather_v2": [
+   {
+    "supplier": "Adafruit",
+    "pn": "5400",
+    "price": 19.95,
+    "breaks": [
+     [
+      10,
+      17.96
+     ],
+     [
+      100,
+      15.96
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/5400",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "ESP32 Feather V2, 8 MB flash, 2 MB PSRAM"
+   }
+  ],
+  "fc_20x20": [
+   {
+    "supplier": "BetaFPV",
+    "pn": "Toothpick F405 2-4S AIO 20A V4",
+    "price": 67.99,
+    "url": "https://betafpv.com/products/toothpick-f405-2-4s-aio-brushless-flight-controller-20a-blheli_32-v4",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "5.76 g, 20 A per channel, 25.5 mm whoop pattern, XT30 (listing); recorded by examples/parking_drone"
+   }
+  ],
+  "fc_30x30": [
+   {
+    "supplier": "Pyrodrone",
+    "pn": "SpeedyBee F405 V4 BLS 55A 30x30",
+    "price": 69.99,
+    "url": "https://pyrodrone.com/search?q=speedybee+f405+v4+55a",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "flight controller with 4-in-1 55A ESC; sale price from a search result; the product page it named was gone (404) on 2026-12-12, so the link is the store's search"
+   }
+  ],
+  "gearmotor_25mm": [
+   {
+    "supplier": "Pololu",
+    "pn": "4863",
+    "price": 53.95,
+    "breaks": [
+     [
+      5,
+      49.63
+     ],
+     [
+      25,
+      45.66
+     ],
+     [
+      100,
+      42.01
+     ]
+    ],
+    "url": "https://www.pololu.com/product/4863",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "20.4:1 metal gearmotor 25Dx65L mm MP 12 V with 48 CPR encoder"
+   }
+  ],
+  "gearmotor_37mm": [
+   {
+    "supplier": "Pololu",
+    "pn": "4751",
+    "price": 60.95,
+    "breaks": [
+     [
+      5,
+      56.07
+     ],
+     [
+      25,
+      51.59
+     ],
+     [
+      100,
+      47.46
+     ]
+    ],
+    "url": "https://www.pololu.com/product/4751",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "19:1 metal gearmotor 37Dx68L mm 12 V with 64 CPR encoder"
+   }
+  ],
+  "glideforce_lact2p_12v_20": [
+   {
+    "supplier": "Pololu",
+    "pn": "2303",
+    "price": 193.44,
+    "breaks": [
+     [
+      5,
+      183.77
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2303",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Glideforce LACT2P-12V-20, 50 kgf, 2 in stroke, 12 V, with feedback; not the actuator_50mm catalog entry itself, a stand-in for it"
+   }
+  ],
+  "glideforce_lact4_12v_20": [
+   {
+    "supplier": "Pololu",
+    "pn": "2304",
+    "price": 162.17,
+    "breaks": [
+     [
+      5,
+      154.06
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2304",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Glideforce LACT4-12V-20, 50 kgf, 4 in stroke, 12 V, no feedback; not the actuator_100mm catalog entry itself, a stand-in for it"
+   }
+  ],
+  "gps_pa1616s": [
+   {
+    "supplier": "Adafruit",
+    "pn": "746",
+    "price": 29.95,
+    "breaks": [
+     [
+      10,
+      26.96
+     ],
+     [
+      100,
+      23.96
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/746",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Ultimate GPS breakout, PA1616S, 10 Hz"
+   }
+  ],
+  "hc_sr04": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3942",
+    "price": 3.95,
+    "breaks": [
+     [
+      10,
+      3.56
+     ],
+     [
+      100,
+      3.16
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3942",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "HC-SR04 ultrasonic distance sensor"
+   }
+  ],
+  "hub_motor_6_5in": [
+   {
+    "supplier": "Shopabunda",
+    "pn": "6.5 in 36 V 350 W motor wheel",
+    "price": 75.0,
+    "url": "https://www.shopabunda.com/products/6-5-inch-self-balancing-scooter-motor-wheel-with-tire-self-balance-2-wheels-unicycle-hover-board-motor-replacement",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "6.5 in hoverboard hub motor with tyre, 36 V 350 W; from a search result, listing not opened"
+   }
+  ],
+  "jetson_orin_nano": [
+   {
+    "supplier": "SparkFun",
+    "pn": "Jetson Orin Nano Super Developer Kit",
+    "price": 399.0,
+    "url": "https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "developer kit; from a search result, listing not opened"
+   }
+  ],
+  "jst_ph_2": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3814",
+    "price": 0.75,
+    "breaks": [
+     [
+      10,
+      0.68
+     ],
+     [
+      100,
+      0.6
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3814",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "JST PH 2-pin cable with male header, 200 mm"
+   }
+  ],
+  "jst_ph_3": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3893",
+    "price": 1.25,
+    "breaks": [
+     [
+      10,
+      1.13
+     ],
+     [
+      100,
+      1.0
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3893",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "STEMMA JST PH 2 mm 3-pin to male header cable, 200 mm; out of stock when read"
+   }
+  ],
+  "jst_xh_2": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4872",
+    "price": 0.95,
+    "breaks": [
+     [
+      10,
+      0.86
+     ],
+     [
+      100,
+      0.76
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/4872",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "2.5 mm pitch 2-pin cable matching pair, JST XH compatible, 20 cm of 26 AWG; read on the listing"
+   }
+  ],
+  "jst_xh_3": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4873",
+    "price": 0.95,
+    "breaks": [
+     [
+      10,
+      0.86
+     ],
+     [
+      100,
+      0.76
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/4873",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "2.5 mm pitch 3-pin cable matching pair, JST XH compatible; read on the listing"
+   }
+  ],
+  "jst_xh_4": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4874",
+    "price": 0.95,
+    "breaks": [
+     [
+      10,
+      0.86
+     ],
+     [
+      100,
+      0.76
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/4874",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "2.5 mm pitch 4-pin cable matching pair, JST XH compatible; out of stock when read"
+   }
+  ],
+  "lipo_1s_500": [
+   {
+    "supplier": "Adafruit",
+    "pn": "1578",
+    "price": 7.95,
+    "breaks": [
+     [
+      10,
+      7.16
+     ],
+     [
+      100,
+      6.36
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/1578",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "LiPo 3.7 V 500 mAh"
+   }
+  ],
+  "lipo_2s_1000": [
+   {
+    "supplier": "SparkFun",
+    "pn": "PRT-11855",
+    "price": 16.95,
+    "url": "https://www.sparkfun.com/lithium-ion-battery-1000mah-7-4v.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "recorded by examples/butter_robot"
+   }
+  ],
+  "lipo_3s_2200": [
+   {
+    "supplier": "CNHL",
+    "pn": "G+Plus 2200 3S 70C",
+    "price": 15.29,
+    "url": "https://chinahobbyline.com/products/cnhl-gplus-series-2200mah-11-1v-3s-70c-lipo-battery-with-xt60-plug",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "3S 2200 mAh 70C, XT60; from a search result, listing not opened"
+   }
+  ],
+  "lipo_4s_1500": [
+   {
+    "supplier": "GetFPV",
+    "pn": "4S 1500 mAh LiPo",
+    "price": 28.0,
+    "pack": 1,
+    "url": "https://www.getfpv.com/catalogsearch/result/?q=4S+1500mAh+lipo",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "lipo_4s_5000": [
+   {
+    "supplier": "eBay",
+    "pn": "Zop Power 4S 5000",
+    "price": 44.08,
+    "url": "https://www.ebay.com/itm/285837339916",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "4S 5000 mAh XT60; from a search result, listing not opened"
+   }
+  ],
+  "lipo_6s_1300": [
+   {
+    "supplier": "GetFPV",
+    "pn": "6S 1300 mAh LiPo",
+    "price": 38.0,
+    "pack": 1,
+    "url": "https://www.getfpv.com/catalogsearch/result/?q=6S+1300mAh+lipo",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "lipo_6s_5000": [
+   {
+    "supplier": "Amazon",
+    "pn": "6S 5000 mAh LiPo",
+    "price": 75.0,
+    "pack": 1,
+    "url": "https://www.amazon.com/s?k=6S+5000mAh+lipo",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "lipo_charger_b3": [
+   {
+    "supplier": "Flite Test",
+    "pn": "B3 Pro Compact Charger with Battery Alarm",
+    "price": 13.98,
+    "url": "https://store.flitetest.com/b3-pro-compact-charger-with-battery-alarm",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "2S to 3S LiPo balance charger; read on the listing, stock not shown"
+   }
+  ],
+  "m2_5_insert": [
+   {
+    "supplier": "Amazon",
+    "pn": "M2.5 brass heat-set insert 100-pack",
+    "price": 9.0,
+    "pack": 100,
+    "url": "https://www.amazon.com/s?k=M2.5+brass+heat+set+insert",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m2_5_nut": [
+   {
+    "supplier": "Pololu",
+    "pn": "1967",
+    "price": 2.97,
+    "pack": 25,
+    "breaks": [
+     [
+      5,
+      2.73
+     ],
+     [
+      25,
+      2.51
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1967",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Machine Hex Nut: M2.5, zinc-plated steel, 25-pack; read on the listing"
+   }
+  ],
+  "m2_5_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M2.5 SHCS 100-pack",
+    "price": 7.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M2.5+socket+head+cap+screw+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing; any length"
+   }
+  ],
+  "m2_5_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "M2.5 flat washer 100-pack",
+    "price": 4.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M2.5+flat+washer+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m2_insert": [
+   {
+    "supplier": "Amazon",
+    "pn": "M2 brass heat-set insert 100-pack",
+    "price": 9.0,
+    "pack": 100,
+    "url": "https://www.amazon.com/s?k=M2+brass+heat+set+insert",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m2_nut": [
+   {
+    "supplier": "Zoro",
+    "pn": "M2 hex nut 100-pack",
+    "price": 5.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M2+hex+nut+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m2_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M2 SHCS 100-pack",
+    "price": 7.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M2+socket+head+cap+screw+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing; any length"
+   }
+  ],
+  "m2_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "M2 flat washer 100-pack",
+    "price": 4.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M2+flat+washer+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m3_insert": [
+   {
+    "supplier": "3DJake",
+    "pn": "CNC Kitchen M3 short",
+    "price": 10.1,
+    "pack": 100,
+    "url": "https://www.3djake.com/cnc-kitchen/threaded-inserts-m3-short",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M3 x 3.0 brass, 100 pcs, excludes VAT; from a search result"
+   },
+   {
+    "supplier": "Prusa Research",
+    "pn": "IDF 8309",
+    "price": 10.99,
+    "pack": 100,
+    "url": "https://www.prusa3d.com/product/heat-set-inserts-m3-short-100-pcs/",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Heat Set Inserts M3 short, 100 pcs; listing read"
+   }
+  ],
+  "m3_nut": [
+   {
+    "supplier": "Zoro",
+    "pn": "55117",
+    "price": 7.15,
+    "pack": 100,
+    "url": "https://www.zoro.com/midwest-fastener-hex-nut-m3-05-stainless-steel-not-graded-100-pk-55117/i/G302519115/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M3 stainless hex nut; from a search result"
+   }
+  ],
+  "m3_nyloc": [
+   {
+    "supplier": "Zoro",
+    "pn": "FB3LNM3P100",
+    "price": 32.79,
+    "pack": 100,
+    "url": "https://www.zoro.com/foreverbolt-nylon-insert-lock-nut-m3-050-316-stainless-steel-not-graded-nl-19-4-mm-ht-100-pk-fb3lnm3p100/i/G9179600/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M3 nylon insert lock nut, 316 stainless, 100; from a search result, listing not opened"
+   }
+  ],
+  "m3_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M071600300010",
+    "price": 6.49,
+    "pack": 100,
+    "params": {
+     "length": 10
+    },
+    "url": "https://www.zoro.com/zoro-select-m3-050-socket-head-cap-screw-socket-zinc-plated-steel-10-mm-length-100-pk-m071600300010/i/G2651008",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M3 x 10 zinc plated steel; from a search result"
+   },
+   {
+    "supplier": "Zoro",
+    "pn": "M3C10SHCSA2D-100",
+    "price": 9.65,
+    "pack": 100,
+    "params": {
+     "length": 10
+    },
+    "url": "https://www.zoro.com/boltsandnutscom-m3-050-socket-head-cap-screw-socket-plain-18-8-stainless-steel-10-mm-length-100-pk-m3c10shcsa2d-100/i/G614472245/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M3 x 10 18-8 stainless; from a search result"
+   }
+  ],
+  "m3_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "55150",
+    "price": 4.55,
+    "pack": 100,
+    "url": "https://www.zoro.com/i/G202519444/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M3 18-8 stainless flat washer, 100; cached pages disagree (4.55 and 10.74)"
+   }
+  ],
+  "m4_insert": [
+   {
+    "supplier": "Amazon",
+    "pn": "M4 brass heat-set insert 50-pack",
+    "price": 9.0,
+    "pack": 50,
+    "url": "https://www.amazon.com/s?k=M4+brass+heat+set+insert",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m4_nut": [
+   {
+    "supplier": "Zoro",
+    "pn": "M01100.040.0001",
+    "price": 3.15,
+    "pack": 100,
+    "url": "https://www.zoro.com/zoro-select-m4-070-class-88-plain-finish-carbon-steel-hex-nuts-100-pk-m011000400001/i/G9463517/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M4 hex nut class 8 plain steel, 100; from a search result, listing not opened"
+   }
+  ],
+  "m4_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M07400.040.0010",
+    "price": 2.49,
+    "pack": 100,
+    "params": {
+     "length": 10
+    },
+    "url": "https://www.zoro.com/zoro-select-m4-070-socket-head-cap-screw-black-oxide-steel-10-mm-length-100-pk-m074000400010/i/G9464436/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M4 x 10 black oxide steel, 100; unusually low, confirm; from a search result, listing not opened"
+   }
+  ],
+  "m4_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "M38250.040.0001",
+    "price": 1.75,
+    "pack": 100,
+    "url": "https://www.zoro.com/zoro-select-flat-washer-for-screw-size-m4-steel-zinc-plated-finish-100-pk-m382500400001/i/G2004908",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M4 flat washer, zinc plated steel, 100; from a search result"
+   },
+   {
+    "supplier": "Zoro",
+    "pn": "M38430.040.0001",
+    "price": 3.49,
+    "pack": 100,
+    "url": "https://www.zoro.com/zoro-select-flat-washer-for-screw-size-m4-steel-zinc-plated-finish-100-pk-m384300400001/i/G2646808",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M4 flat washer, zinc plated steel, 100; from a search result"
+   }
+  ],
+  "m5_insert": [
+   {
+    "supplier": "Amazon",
+    "pn": "M5 brass heat-set insert 50-pack",
+    "price": 10.0,
+    "pack": 50,
+    "url": "https://www.amazon.com/s?k=M5+brass+heat+set+insert",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m5_nut": [
+   {
+    "supplier": "Zoro",
+    "pn": "M01300.050.0001",
+    "price": 1.19,
+    "pack": 100,
+    "url": "https://www.zoro.com/zoro-select-hex-nut-m5-080-steel-class-8-zinc-plated-4-mm-ht-100-pk-m013000500001/i/G1558986/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M5-0.80 hex nut, class 8 zinc plated steel, 100; from a search result"
+   },
+   {
+    "supplier": "Zoro",
+    "pn": "HN46005000-100P1",
+    "price": 2.79,
+    "pack": 100,
+    "url": "https://www.zoro.com/zoro-select-hex-nut-m5-080-steel-class-6-zinc-plated-4-mm-ht-100-pk-hn46005000-100p1/i/G0586573/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M5-0.80 hex nut, class 6 zinc plated steel, 100; from a search result"
+   }
+  ],
+  "m5_nyloc": [
+   {
+    "supplier": "Zoro",
+    "pn": "M12410.050.0001",
+    "price": 2.35,
+    "pack": 100,
+    "url": "https://www.zoro.com/zoro-select-nylon-insert-lock-nut-m5-080-steel-class-10-zinc-plated-5-mm-ht-100-pk-m124100500001/i/G9484964/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M5-0.80 nylon insert lock nut, class 10 zinc plated steel, 100; from a search result"
+   }
+  ],
+  "m5_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M07000.050.0010",
+    "price": 8.99,
+    "pack": 100,
+    "params": {
+     "length": 10
+    },
+    "url": "https://www.zoro.com/zoro-select-m5-080-socket-head-cap-screw-black-oxide-steel-10-mm-length-100-pk-m070000500010/i/G9464603/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M5 x 10 black oxide class 12.9, 100; from a search result, listing not opened"
+   },
+   {
+    "supplier": "Zoro",
+    "pn": "M07160.050.0010",
+    "price": 10.45,
+    "pack": 100,
+    "params": {
+     "length": 10
+    },
+    "url": "https://www.zoro.com/zoro-select-m5-080-socket-head-cap-screw-zinc-plated-steel-10-mm-l-100-pk-m071600500010/i/G2650798/",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "M5 x 10 zinc plated class 8.8, 100; from a search result, listing not opened"
+   }
+  ],
+  "m5_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "M5 flat washer 100-pack",
+    "price": 5.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M5+flat+washer+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m6_insert": [
+   {
+    "supplier": "Amazon",
+    "pn": "M6 brass heat-set insert 25-pack",
+    "price": 10.0,
+    "pack": 25,
+    "url": "https://www.amazon.com/s?k=M6+brass+heat+set+insert",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m6_nut": [
+   {
+    "supplier": "Zoro",
+    "pn": "M6 hex nut 100-pack",
+    "price": 8.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M6+hex+nut+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m6_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M6 SHCS 50-pack",
+    "price": 10.0,
+    "pack": 50,
+    "url": "https://www.zoro.com/search?q=M6+socket+head+cap+screw+50+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing; any length"
+   }
+  ],
+  "m6_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "M6 flat washer 100-pack",
+    "price": 6.0,
+    "pack": 100,
+    "url": "https://www.zoro.com/search?q=M6+flat+washer+100+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m8_nut": [
+   {
+    "supplier": "Zoro",
+    "pn": "M8 hex nut 50-pack",
+    "price": 8.0,
+    "pack": 50,
+    "url": "https://www.zoro.com/search?q=M8+hex+nut+50+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "m8_shcs": [
+   {
+    "supplier": "Zoro",
+    "pn": "M8 SHCS 25-pack",
+    "price": 11.0,
+    "pack": 25,
+    "url": "https://www.zoro.com/search?q=M8+socket+head+cap+screw+25+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing; any length"
+   }
+  ],
+  "m8_washer": [
+   {
+    "supplier": "Zoro",
+    "pn": "M8 flat washer 50-pack",
+    "price": 6.0,
+    "pack": 50,
+    "url": "https://www.zoro.com/search?q=M8+flat+washer+50+pk",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "magnet_12x5": [
+   {
+    "supplier": "Adafruit",
+    "pn": "9",
+    "price": 2.5,
+    "breaks": [
+     [
+      10,
+      2.25
+     ],
+     [
+      100,
+      2.0
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/9",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "rare earth disc magnet 12 mm x 4.8 mm"
+   }
+  ],
+  "metro_328": [
+   {
+    "supplier": "Adafruit",
+    "pn": "50",
+    "price": 17.5,
+    "breaks": [
+     [
+      10,
+      15.75
+     ],
+     [
+      100,
+      14.0
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/50",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "METRO 328, an Arduino Uno compatible board"
+   }
+  ],
+  "mg90s": [
+   {
+    "supplier": "Walmart",
+    "pn": "MG90S 180",
+    "price": 20.14,
+    "url": "https://www.walmart.com/ip/17663324317",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "MG90S metal gear micro servo, 180 degree; from a search result, listing not opened"
+   }
+  ],
+  "mg996r": [
+   {
+    "supplier": "Waveshare",
+    "pn": "15299",
+    "price": 4.99,
+    "breaks": [
+     [
+      100,
+      4.49
+     ]
+    ],
+    "url": "https://waveshare.com/MG996R-Servo.htm",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "MG996R metal gear servo, 55 g, 9 kg.cm at 4.8 V; listing read"
+   },
+   {
+    "supplier": "RobotShop",
+    "pn": "Waveshare MG996R",
+    "price": 6.13,
+    "url": "https://www.robotshop.com/products/waveshare-mg996r-servo-metal-gear-high-torque",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "sale price from a search result, listing not opened"
+   }
+  ],
+  "mgn12": [
+   {
+    "supplier": "West3D",
+    "pn": "LDO MGN12H-1R-300",
+    "price": 33.99,
+    "params": {
+     "length": 300
+    },
+    "url": "https://west3d.com/products/ldo-motors-mgn12h-1r-300-350-400-linear-rails-with-carriages",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "300 mm rail with one MGN12H carriage, so it over-prices the rail alone; from a search result"
+   }
+  ],
+  "mgn12h": [
+   {
+    "supplier": "Zyltech",
+    "pn": "MGN12 H carriage",
+    "price": 11.95,
+    "url": "https://zyltech.com/zyltech-mgn12-linear-rail-carriage-only",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "MGN12H carriage block only; from a search result, listing not opened"
+   }
+  ],
+  "motor_driver_l298n": [
+   {
+    "supplier": "ProtoSupplies",
+    "pn": "MOT-2",
+    "price": 3.95,
+    "url": "https://protosupplies.com/product/l298n-dual-h-bridge-motor-control-module/",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "L298N dual H-bridge module, 54 x 44 x 28 mm; listing read, 11 in stock, sale price",
+    "pack": 1
+   },
+   {
+    "supplier": "eBay",
+    "pn": "401215696888",
+    "price": 3.38,
+    "url": "https://www.ebay.com/itm/401215696888",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "recorded by examples/butter_robot"
+   }
+  ],
+  "mr105zz": [
+   {
+    "supplier": "Amazon",
+    "pn": "MR105ZZ 10-pack",
+    "price": 9.0,
+    "pack": 10,
+    "url": "https://www.amazon.com/s?k=MR105ZZ+bearing+5x10x4",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "mr30": [
+   {
+    "supplier": "WREKD",
+    "pn": "Amass MR30 Connector Male/Female Set",
+    "price": 1.78,
+    "url": "https://wrekd.com/products/amass-mr30-connector-male-female-set",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "3 pin pair with shields, pre-order; from a search result, the page refused automated reading (429)"
+   },
+   {
+    "supplier": "RaceDayQuads",
+    "pn": "Amass MR30 Connector Male/Female Set",
+    "price": 2.49,
+    "url": "https://www.racedayquads.com/products/amass-mr30-connector-male-female-set",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "3 pin pair; search results show 1.85 on the collection page and 2.49 on the product page, the higher kept"
+   }
+  ],
+  "n20_gearmotor": [
+   {
+    "supplier": "Pololu",
+    "pn": "1101",
+    "price": 23.95,
+    "breaks": [
+     [
+      5,
+      22.03
+     ],
+     [
+      25,
+      20.27
+     ],
+     [
+      100,
+      18.65
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1101",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "100:1 micro metal gearmotor HP 6 V"
+   }
+  ],
+  "nema14": [
+   {
+    "supplier": "Pololu",
+    "pn": "1208",
+    "price": 30.32,
+    "breaks": [
+     [
+      5,
+      28.5
+     ],
+     [
+      25,
+      26.79
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1208",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "NEMA 14 stepper 35x28 mm, 10 V, 0.5 A/phase"
+   }
+  ],
+  "nema17": [
+   {
+    "supplier": "Adafruit",
+    "pn": "324",
+    "price": 14.0,
+    "breaks": [
+     [
+      10,
+      12.6
+     ],
+     [
+      100,
+      11.2
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/324",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "NEMA 17 stepper, 200 steps/rev, 12 V 350 mA"
+   },
+   {
+    "supplier": "Pololu",
+    "pn": "2267",
+    "price": 35.12,
+    "breaks": [
+     [
+      5,
+      33.01
+     ],
+     [
+      25,
+      31.03
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2267",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "NEMA 17 stepper 42x38 mm, 2.8 V, 1.7 A/phase"
+   }
+  ],
+  "nema17_48": [
+   {
+    "supplier": "Pololu",
+    "pn": "1200",
+    "price": 43.12,
+    "breaks": [
+     [
+      5,
+      40.53
+     ],
+     [
+      25,
+      38.1
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1200",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "NEMA 17 stepper 42x48 mm, 4 V, 1.2 A/phase"
+   }
+  ],
+  "nema23_76": [
+   {
+    "supplier": "Pololu",
+    "pn": "1475",
+    "price": 95.92,
+    "breaks": [
+     [
+      5,
+      90.16
+     ],
+     [
+      25,
+      84.75
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1475",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "NEMA 23 stepper 57x76 mm, 4.5 V, 2 A/phase"
+   }
+  ],
+  "outrunner_1404": [
+   {
+    "supplier": "RaceDayQuads",
+    "pn": "Flywoo NIN V2 Dave_C Edition 1404 2750Kv",
+    "price": 17.99,
+    "url": "https://racedayquads.com/products/flywoo-nin-v2-dave_c-edition-1404-2750kv-micro-motor",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "product data read 03:55; was 14.99 in an earlier read; recorded by examples/parking_drone"
+   }
+  ],
+  "outrunner_2212": [
+   {
+    "supplier": "Abra Electronics",
+    "pn": "MOT-QC-01",
+    "price": 13.93,
+    "url": "https://abra-electronics.com/quadcopters/motors/mot-qc-01.html",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "A2212/13T 1000 KV; from a search result, listing not opened"
+   }
+  ],
+  "pico": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4864",
+    "price": 4.0,
+    "url": "https://www.adafruit.com/product/4864",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Raspberry Pi Pico RP2040"
+   }
+  ],
+  "pololu_d24v50f5": [
+   {
+    "supplier": "Pololu",
+    "pn": "2851",
+    "price": 32.95,
+    "url": "https://www.pololu.com/product/2851",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "D24V50F5 step-down regulator, 5 V 5 A; not the buck_converter catalog entry itself, a stand-in for it"
+   }
+  ],
+  "prop_10in": [
+   {
+    "supplier": "Master Airscrew",
+    "pn": "MR 10x4.5 set x2",
+    "price": 8.65,
+    "pack": 2,
+    "url": "https://www.masterairscrew.com/search?q=10x4.5",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "10x4.5 in pair; sale price from a search result; the product page it named was gone (404) on 2026-12-12, so the link is the store's search"
+   }
+  ],
+  "prop_15in": [
+   {
+    "supplier": "Amazon",
+    "pn": "15 in prop pair",
+    "price": 25.0,
+    "pack": 2,
+    "url": "https://www.amazon.com/s?k=15+inch+carbon+propeller+pair",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "prop_3in": [
+   {
+    "supplier": "GetFPV",
+    "pn": "3 in prop set of 4",
+    "price": 3.5,
+    "pack": 4,
+    "url": "https://www.getfpv.com/catalogsearch/result/?q=3+inch+propeller",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "prop_5in": [
+   {
+    "supplier": "GetFPV",
+    "pn": "5 in prop set of 4",
+    "price": 3.5,
+    "pack": 4,
+    "url": "https://www.getfpv.com/catalogsearch/result/?q=5+inch+propeller",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "prop_7in": [
+   {
+    "supplier": "GetFPV",
+    "pn": "7 in prop set of 4",
+    "price": 6.0,
+    "pack": 4,
+    "url": "https://www.getfpv.com/catalogsearch/result/?q=7+inch+propeller",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "pwm_controller_40a": [
+   {
+    "supplier": "Walmart",
+    "pn": "40A DC motor speed controller, item 17221950969",
+    "price": 21.14,
+    "url": "https://www.walmart.com/ip/40A-DC-Motor-Speed-Controller-12V-60V-with-Forward-Reverse-for-DC-Brush-Motors/17221950969",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "12 to 60 V, knob, 40 A peak and 24 A continuous by its listing, brand Sufanic on a marketplace, seller not shown; price and in stock from a search result, the page refuses to be read",
+    "pack": 1
+   },
+   {
+    "supplier": "eBay, everydaygadgetz",
+    "price": 17.23,
+    "url": "https://www.ebay.com/sch/i.html?_nkw=DC+motor+speed+controller+PWM+12V+40A+knob&LH_BIN=1&_sop=15",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "read in the list of results; recorded by examples/cart_tug"
+   }
+  ],
+  "rc_receiver_elrs": [
+   {
+    "supplier": "GetFPV",
+    "pn": "ELRS 2.4 GHz nano receiver",
+    "price": 17.99,
+    "pack": 1,
+    "url": "https://www.getfpv.com/catalogsearch/result/?q=ELRS+receiver",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "rpi4": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4292",
+    "price": 80.0,
+    "url": "https://www.adafruit.com/product/4292",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Raspberry Pi 4 Model B, 2 GB"
+   }
+  ],
+  "rpi5": [
+   {
+    "supplier": "Adafruit",
+    "pn": "5812",
+    "price": 130.0,
+    "url": "https://www.adafruit.com/product/5812",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Raspberry Pi 5, 4 GB; out of stock when read"
+   }
+  ],
+  "rpi_camera_v2": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3099",
+    "price": 29.95,
+    "url": "https://www.adafruit.com/product/3099",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Raspberry Pi camera board v2, 8 MP; out of stock when read"
+   }
+  ],
+  "rpi_camera_v3": [
+   {
+    "supplier": "Adafruit",
+    "pn": "5657",
+    "price": 29.25,
+    "url": "https://www.adafruit.com/product/5657",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Raspberry Pi Camera Module 3, 12 MP autofocus"
+   }
+  ],
+  "rpi_zero2w": [
+   {
+    "supplier": "Adafruit",
+    "pn": "5291",
+    "price": 19.05,
+    "url": "https://www.adafruit.com/product/5291",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Raspberry Pi Zero 2 W; out of stock when read"
+   }
+  ],
+  "rubber_foot_13mm": [
+   {
+    "supplier": "Farnell",
+    "pn": "3577830",
+    "price": 14.0,
+    "pack": 56,
+    "url": "https://ie.farnell.com/3m/sj5012/bumper-cylindrical-pu-12-7mm-pk56/dp/3577830",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "3M SJ5012, black, pack of 56; 12.02 EUR in a search result, listing not opened, converted at about 1.16 USD"
+   }
+  ],
+  "rubber_foot_16mm": [
+   {
+    "supplier": "SparkFun",
+    "pn": "COM-10594",
+    "price": 1.1,
+    "pack": 4,
+    "breaks": [
+     [
+      25,
+      1.05
+     ],
+     [
+      100,
+      0.99
+     ]
+    ],
+    "url": "https://www.sparkfun.com/silicone-bumpers-large-10x16-5mm-4-pack.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Silicone Bumpers - Large, set of 4; read on the listing"
+   }
+  ],
+  "rubber_foot_8mm": [
+   {
+    "supplier": "Adafruit",
+    "pn": "550",
+    "price": 0.95,
+    "pack": 4,
+    "breaks": [
+     [
+      10,
+      0.86
+     ],
+     [
+      100,
+      0.76
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/550",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Little Rubber Bumper Feet, pack of 4; read on the listing"
+   }
+  ],
+  "sg90": [
+   {
+    "supplier": "Waveshare",
+    "pn": "15286",
+    "price": 1.69,
+    "url": "https://www.waveshare.com/SG90-Servo.htm",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "SG90, 2.0 kg.cm at 4.8 V, 10.5 g; read on the page; recorded by examples/pan_tilt_camera"
+   }
+  ],
+  "sg92r": [
+   {
+    "supplier": "Adafruit",
+    "pn": "169",
+    "price": 5.95,
+    "breaks": [
+     [
+      10,
+      5.36
+     ],
+     [
+      100,
+      4.76
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/169",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "TowerPro SG92R micro servo, SG90 size"
+   }
+  ],
+  "sla_12v_18ah": [
+   {
+    "supplier": "Home Depot",
+    "pn": "UPG UB12180",
+    "price": 38.99,
+    "url": "https://www.homedepot.com/p/UPG-12-Volt-18-Ah-I1-Terminal-Sealed-Lead-Acid-SLA-AGM-Rechargeable-Battery-UB12180/203770518",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "UPG UB12180 12 V 18 Ah AGM, I1 terminals; price from a search result, listing not opened",
+    "pack": 1
+   },
+   {
+    "supplier": "Battery Mart",
+    "pn": "SLA-12V18",
+    "price": 52.95,
+    "url": "https://www.batterymart.com/p-12v-18ah-sealed-lead-acid-battery-1.html",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "12 V 18 Ah, nut and bolt terminals; price and in stock from a search result, listing not opened",
+    "pack": 1
+   },
+   {
+    "supplier": "eBay, slabattery",
+    "pn": "UPG",
+    "price": 38.88,
+    "url": "https://www.ebay.com/sch/i.html?_nkw=12V+18Ah+SLA+battery&LH_BIN=1&_sop=15&LH_ItemCondition=1000",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "read in the list of results; recorded by examples/cart_tug"
+   }
+  ],
+  "stepper_driver_tmc2209": [
+   {
+    "supplier": "3DJake",
+    "pn": "BIGTREETECH TMC2209 V1.3",
+    "price": 6.76,
+    "url": "https://www.3djake.com/bigtreetech/stepper-motor-driver?sai=9875",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "TMC2209 V1.3 driver module, excludes VAT; from a search result, listing not opened"
+   }
+  ],
+  "switch_micro_limit": [
+   {
+    "supplier": "Adafruit",
+    "pn": "818",
+    "price": 1.5,
+    "breaks": [
+     [
+      10,
+      1.35
+     ],
+     [
+      100,
+      1.2
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/818",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "micro switch with lever, 2 terminal"
+   }
+  ],
+  "switch_push_16mm": [
+   {
+    "supplier": "Adafruit",
+    "pn": "559",
+    "price": 4.95,
+    "breaks": [
+     [
+      10,
+      4.46
+     ],
+     [
+      100,
+      3.96
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/559",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "16 mm metal momentary pushbutton, red LED ring; out of stock when read"
+   }
+  ],
+  "switch_rocker": [
+   {
+    "supplier": "SparkFun",
+    "pn": "COM-11138",
+    "price": 0.75,
+    "url": "https://www.sparkfun.com/rocker-switch-spst-round.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "round SPST rocker, 20 mm hole, 10 A 125 VAC"
+   }
+  ],
+  "switch_toggle": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3220",
+    "price": 1.25,
+    "breaks": [
+     [
+      10,
+      1.13
+     ],
+     [
+      100,
+      1.0
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3220",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "mini panel mount DPDT toggle"
+   },
+   {
+    "supplier": "Adafruit",
+    "pn": "3221",
+    "price": 0.95,
+    "breaks": [
+     [
+      10,
+      0.86
+     ],
+     [
+      100,
+      0.76
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3221",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "mini panel mount SPDT toggle"
+   }
+  ],
+  "t8_leadscrew": [
+   {
+    "supplier": "RobotShop",
+    "pn": "3501-0804-0300",
+    "price": 9.99,
+    "params": {
+     "length": 300
+    },
+    "url": "https://www.robotshop.com/products/3501-series-lead-screw-8mm-lead-4-start-300mm-length-us",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "8 mm lead 300 mm, nut not included; sale price from a search result"
+   }
+  ],
+  "tactile_6mm": [
+   {
+    "supplier": "Adafruit",
+    "pn": "367",
+    "price": 2.5,
+    "pack": 20,
+    "breaks": [
+     [
+      10,
+      2.25
+     ],
+     [
+      100,
+      2.0
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/367",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "6 mm tactile button, pack of 20"
+   }
+  ],
+  "tb6612": [
+   {
+    "supplier": "Pololu",
+    "pn": "TB6612FNG carrier",
+    "price": 5.49,
+    "pack": 1,
+    "url": "https://www.pololu.com/search?query=TB6612FNG",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "teensy41": [
+   {
+    "supplier": "SparkFun",
+    "pn": "DEV-16771",
+    "price": 31.5,
+    "breaks": [
+     [
+      25,
+      28.49
+     ],
+     [
+      100,
+      26.49
+     ]
+    ],
+    "url": "https://www.sparkfun.com/teensy-4-1.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Teensy 4.1"
+   }
+  ],
+  "terminal_block_2": [
+   {
+    "supplier": "Adafruit",
+    "pn": "724",
+    "price": 2.95,
+    "pack": 5,
+    "breaks": [
+     [
+      10,
+      2.66
+     ],
+     [
+      100,
+      2.36
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/724",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "2-pin 3.5 mm terminal block, pack of 5"
+   }
+  ],
+  "tt_motor": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3777",
+    "price": 2.95,
+    "breaks": [
+     [
+      10,
+      2.66
+     ],
+     [
+      100,
+      2.36
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3777",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "TT gearbox motor, 200 RPM, 3 to 6 V"
+   }
+  ],
+  "usb_c": [
+   {
+    "supplier": "Adafruit",
+    "pn": "4090",
+    "price": 2.95,
+    "breaks": [
+     [
+      10,
+      2.66
+     ],
+     [
+      100,
+      2.36
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/4090",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "USB Type C breakout board, downstream"
+   }
+  ],
+  "vl53l0x": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3317",
+    "price": 14.95,
+    "breaks": [
+     [
+      10,
+      13.46
+     ],
+     [
+      100,
+      11.96
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3317",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "VL53L0X time of flight sensor, 30 to 1000 mm"
+   }
+  ],
+  "vl53l1x": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3967",
+    "price": 14.95,
+    "breaks": [
+     [
+      10,
+      13.46
+     ],
+     [
+      100,
+      11.96
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/3967",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "VL53L1X time of flight sensor, 30 to 4000 mm"
+   }
+  ],
+  "wheel_65mm": [
+   {
+    "supplier": "Adafruit",
+    "pn": "3766",
+    "price": 1.5,
+    "url": "https://www.adafruit.com/product/3766",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "recorded by examples/butter_robot"
+   }
+  ],
+  "wheel_90mm": [
+   {
+    "supplier": "Pololu",
+    "pn": "1435",
+    "price": 9.49,
+    "pack": 2,
+    "breaks": [
+     [
+      5,
+      8.73
+     ],
+     [
+      25,
+      8.03
+     ]
+    ],
+    "url": "https://www.pololu.com/product/1435",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Pololu wheel 90x10 mm, sold as a pair"
+   }
+  ],
+  "wire_12awg": [
+   {
+    "supplier": "Powerwerx",
+    "pn": "silicone-wire-12-awg-25-ft-red",
+    "price": 17.59,
+    "pack": 7,
+    "url": "https://powerwerx.com/silicone-wire-12-awg-25-ft-red",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "12 AWG silicone, 25 ft (7.6 m) spool counted as 7 m; from a search result, listing not opened"
+   }
+  ],
+  "wire_14awg": [
+   {
+    "supplier": "Powerwerx",
+    "pn": "silicone-wire-14-awg-100-ft-red",
+    "price": 41.42,
+    "pack": 30,
+    "url": "https://powerwerx.com/silicone-wire-14-awg-100-ft-red",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "14 AWG silicone, 100 ft (30.5 m) spool counted as 30 m; from a search result, listing not opened"
+   }
+  ],
+  "wire_16awg": [
+   {
+    "supplier": "DFRobot",
+    "pn": "FIT0584",
+    "price": 3.2,
+    "pack": 2,
+    "url": "https://www.dfrobot.com/product-1760.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "16 AWG 1.5 mm2 silicone wire, 1 m red and 1 m black (2 m); read on the listing"
+   }
+  ],
+  "wire_22awg": [
+   {
+    "supplier": "Adafruit",
+    "pn": "2976",
+    "price": 2.95,
+    "pack": 7,
+    "url": "https://www.adafruit.com/product/2976",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Stranded-Core Wire Spool 25 ft (7.6 m, counted as 7 m) 22 AWG black, 1.6 mm OD; read on the listing"
+   }
+  ],
+  "wire_24awg": [
+   {
+    "supplier": "Pololu",
+    "pn": "2630",
+    "price": 10.95,
+    "pack": 18,
+    "breaks": [
+     [
+      5,
+      10.29
+     ],
+     [
+      25,
+      9.68
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2630",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Stranded Wire: Black, 24 AWG, 60 Feet (18 m), UL 1007; read on the listing"
+   }
+  ],
+  "wire_26awg": [
+   {
+    "supplier": "Adafruit",
+    "pn": "1970",
+    "price": 0.95,
+    "pack": 2,
+    "breaks": [
+     [
+      10,
+      0.86
+     ],
+     [
+      100,
+      0.76
+     ]
+    ],
+    "url": "https://adafruit.com/products/1970",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "silicone stranded 26 AWG, 2 m per coil, pack counts metres; listing read"
+   }
+  ],
+  "wire_28awg": [
+   {
+    "supplier": "Pololu",
+    "pn": "2610",
+    "price": 9.95,
+    "pack": 27,
+    "breaks": [
+     [
+      5,
+      9.35
+     ],
+     [
+      25,
+      8.79
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2610",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Stranded Wire: Black, 28 AWG, 90 Feet (27 m); read on the listing"
+   }
+  ],
+  "wire_30awg": [
+   {
+    "supplier": "Adafruit",
+    "pn": "2003",
+    "price": 0.75,
+    "pack": 2,
+    "breaks": [
+     [
+      10,
+      0.68
+     ],
+     [
+      25,
+      0.64
+     ],
+     [
+      50,
+      0.6
+     ]
+    ],
+    "url": "https://www.adafruit.com/product/2003",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Silicone Cover Stranded-Core Wire 2 m 30 AWG black; read on the listing"
+   },
+   {
+    "supplier": "Pololu",
+    "pn": "2609",
+    "price": 9.95,
+    "pack": 30,
+    "breaks": [
+     [
+      5,
+      9.35
+     ],
+     [
+      25,
+      8.79
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2609",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "Stranded Wire: White, 30 AWG, 100 Feet (30 m); read on the listing"
+   }
+  ],
+  "xiao_rp2040": [
+   {
+    "supplier": "Seeed Studio",
+    "pn": "XIAO RP2040",
+    "price": 5.4,
+    "pack": 1,
+    "url": "https://www.seeedstudio.com/catalogsearch/result/?q=XIAO+RP2040",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "general knowledge, no page read; price not confirmed on a listing"
+   }
+  ],
+  "xt30": [
+   {
+    "supplier": "DFRobot",
+    "pn": "FIT0586",
+    "price": 1.9,
+    "url": "https://www.dfrobot.com/product-1762.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "gold plated XT30 male and female pair, 15 A rated; read on the listing"
+   },
+   {
+    "supplier": "RaceDayQuads",
+    "pn": "XT30 Connector (1PC) male or female",
+    "price": 1.98,
+    "url": "https://www.racedayquads.com/products/xt30-connector-male-or-female",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "0.99 a piece, two pieces a pair; from a search result, the page refused automated reading (429)"
+   }
+  ],
+  "xt60": [
+   {
+    "supplier": "SparkFun",
+    "pn": "PRT-10474",
+    "price": 2.5,
+    "url": "https://www.sparkfun.com/xt60-connectors-male-female-pair.html",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "XT60 male and female pair"
+   },
+   {
+    "supplier": "Pololu",
+    "pn": "2175",
+    "price": 2.95,
+    "breaks": [
+     [
+      5,
+      2.77
+     ],
+     [
+      25,
+      2.61
+     ],
+     [
+      100,
+      2.45
+     ]
+    ],
+    "url": "https://www.pololu.com/product/2175",
+    "date": "2026-12-12",
+    "kind": "datasheet",
+    "note": "XT60 male and female pair, yellow"
+   }
+  ],
+  "xt90": [
+   {
+    "supplier": "Vetco",
+    "pn": "VUPN8341",
+    "price": 4.99,
+    "url": "https://vetco.net/products/vupn8341_xt90_rc_battery_connector_male-female_pair",
+    "date": "2026-12-12",
+    "kind": "estimate",
+    "note": "XT90 male and female pair; from a search result, listing not opened"
+   }
+  ]
+ }
+}

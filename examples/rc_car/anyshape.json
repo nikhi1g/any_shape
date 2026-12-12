@@ -1,0 +1,54 @@
+{
+  "name": "rc_car",
+  "root": "design:rc_car",
+  "gap": "A small radio-controlled car, about 1:18 scale, rear-wheel drive with front steering, that carries a camera.",
+  "budget_usd": 150.0,
+  "shapes": {},
+  "add": {},
+  "place": {},
+  "set": {},
+  "swap": {},
+  "pose": {},
+  "configs": {},
+  "offers": {
+    "header_254": [
+      {
+        "supplier": "Adafruit",
+        "price": 4.95,
+        "pack": 10,
+        "pn": "392",
+        "url": "https://www.adafruit.com/product/392",
+        "date": "2026-12-12",
+        "kind": "datasheet"
+      }
+    ],
+    "jst_ph_4": [
+      {
+        "supplier": "Adafruit",
+        "price": 0.95,
+        "url": "https://www.adafruit.com/search?q=JST+PH+4+pin",
+        "date": "2026-12-12",
+        "kind": "estimate",
+        "pack": 1,
+        "note": "price not read on a listing: the search link only [estimate]"
+      }
+    ],
+    "buck_converter_5v": [
+      {
+        "supplier": "DFRobot",
+        "pn": "DFR0379",
+        "price": 4.9,
+        "url": "https://www.dfrobot.com/product-1552.html",
+        "date": "2026-12-12",
+        "kind": "datasheet",
+        "pack": 1,
+        "note": "20 W adjustable buck with a display, set to 5.0 V; the page does not name the LM2596; read on the listing"
+      }
+    ]
+  },
+  "settings": {
+    "fab": {
+      "rate_set": "hobby"
+    }
+  }
+}
