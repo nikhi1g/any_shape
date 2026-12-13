@@ -261,3 +261,19 @@ def test_a_failed_pinch_sweep_cannot_erase_a_hazard_silently(monkeypatch, routin
     failures = by(check.run(design, only="safety"), "check.crashed")
     assert any(f.severity == "error" and "jaw" in f.msg and "RuntimeError: interrupted" in f.msg
                for f in failures)
+
+
+def test_a_pair_of_many_faces_is_swept_on_its_meshes_and_the_finding_says_so(monkeypatch):
+    # a 147 face gear lifts off a plate, 2 mm to 32 mm: 882 face pairs, so no pose asks for the exact
+    # distance (23 s a pose in a real design, docs/review/speed.md)
+    from anyshape.api import slider
+    from anyshape.check import geo
+    from anyshape.lib.gears import make_spur
+    asked = []
+    monkeypatch.setattr(geo, "_dist", lambda *shapes: asked.append(shapes) or 0.0)
+    gear = make_spur(3, 24, 24, 16, backlash=0.2).moved(bd.Location((0, 0, 3)))
+    plate = bd.Box(100, 100, 2)  # its top is at z = 1
+    (w,) = by(run({"plate": plate, "gear": (gear, {"joint": slider(0, 30, effort=5.0).to_dict()})}), "safety.pinch")
+    assert not asked
+    assert w.path == "gear" and w.value == pytest.approx(2.0, abs=0.2)
+    assert "read on the two meshes, within 0.2 mm" in w.msg and "from 32 mm or more" in w.msg

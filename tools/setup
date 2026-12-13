@@ -14,6 +14,8 @@ if [ -z "$uv" ]; then
 fi
 # A Python of uv's own, not one found on this Mac: only that kind can move into the app (tools/bundle).
 [ -x .venv/bin/python ] || "$uv" venv -q --managed-python --python 3.12 .venv
-"$uv" pip install -q --python .venv/bin/python -c tools/constraints.txt -e '.[dev]'
+# compiled here, once: tools/py writes no bytecode, and without it every new process reads the
+# kernel from source (2.4 s, measured; 1.1 s compiled), which the build's time limit then counts
+"$uv" pip install -q --compile-bytecode --python .venv/bin/python -c tools/constraints.txt -e '.[dev]'
 echo "setup: ready, $(.venv/bin/anyshape --version)"
 echo "next: tools/ci --through fast, or put the command on your PATH with tools/install"

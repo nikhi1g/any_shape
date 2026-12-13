@@ -6,6 +6,14 @@ Versions up to 0.7.0 name stages of the history and were never released.
 
 ## Unreleased
 
+## 0.8.2 - 2026-12-12
+
+- 0.8.1 with its publish script reworded. 0.8.1 was built and not published: the privacy gate refused that script, which quoted an address-like string as an example.
+
+## 0.8.1 - 2026-12-12
+
+- The safety check reads parts of many faces on their meshes: a machine with two spline gears checks in 11 seconds, where it took 11 minutes.
+
 ## 0.8.0 - 2026-12-12
 
 - An app that carries everything it runs: no Python, no checkout. The stress mesher stays outside it.

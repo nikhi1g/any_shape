@@ -119,6 +119,11 @@ def _spans(j: dict) -> list[tuple[str, float]]:
 # mm: a finger is crushed in a gap under 25 mm (ISO 13854 table 1, finger 25 mm); a slot of 4 mm or
 # less admits no fingertip (ISO 13857 table 4, opening e <= 4 mm), which is the other standard
 FINGER = (4.0, 25.0)
+# faces of one part times faces of the other. Over this the pinch sweep reads the pair on its two
+# tessellations (`near.gap`, within 0.2 mm) and not exactly: the exact distance tries every face and
+# edge of one against every one of the other whose boxes overlap, and a 223 face gear inside the box
+# of a 57 face body took 23 s a pose, an 8 face wheel beside that body 0.1 s (measured, docs/review/speed.md)
+HEAVY = 400
 MOVING_J = 4.0
 
 
@@ -188,9 +193,10 @@ def _pinch(design, steps: int = 12) -> list[Finding]:
         sweeps.append((info, [(float(q), {info.path: float(q)}) for q in np.linspace(lo, hi, steps + 1)],
                        k.carried(info.path), "", False))
     out: list[Finding] = []
+    memo: dict = {}  # face counts and triangles of the parts read on their tessellations, for every sweep
     for info, poses, moved, note, cross in sweeps:
         try:
-            gaps = _gaps(design, k, poses, moved, corners, built, cross)
+            gaps = _gaps(design, k, poses, moved, corners, built, cross, memo)
         except (Exception, SystemExit) as e:
             out.append(_crashed(f"pinch gaps at {info.path}", e))
             continue
@@ -215,7 +221,8 @@ def _pinch(design, steps: int = 12) -> list[Finding]:
                 shut = dict(gaps.get((ha, hb)) or gaps.get((hb, ha)) or [])
                 if shut.get(q, math.inf) <= FINGER[0]:
                     continue
-            what = (f"far edge shuts on {pb} to {d:.1f} mm" if jaw else f"gap to {pb} closes to {d:.1f} mm")
+            what = (f"far edge shuts on {pb} to {d:.1f} mm" if jaw else f"gap to {pb} closes to {d:.1f} mm"
+                    + (" (read on the two meshes, within 0.2 mm)" if _heavy(design, pa, pb, memo) else ""))
             out.append(Finding("warn", "safety.pinch", pa,
                                f"{what} when {info.path} is {q:g} {info.unit}{note}, "
                                f"from {wide:.0f} mm or more elsewhere in its range"
@@ -261,14 +268,38 @@ def _jaws(design, info, poses, pairs, corners, built) -> dict:
     return out
 
 
-def _gaps(design, k, poses, moved, corners, built, cross: bool = False) -> dict:
+def _heavy(design, a: str, b: str, memo: dict) -> bool:
+    """Whether a pair has too many faces to be measured exactly at every pose (`HEAVY`)."""
+    def faces(p):
+        n = design.node(p)
+        if ("faces", n.shape_key) not in memo:
+            from ..core.mesh import faces as of
+            memo["faces", n.shape_key] = len(of(design.shape(n)))
+        return memo["faces", n.shape_key]
+    return faces(a) * faces(b) > HEAVY
+
+
+def _tris(design, p: str, memo: dict):
+    n = design.node(p)
+    if ("tris", n.shape_key) not in memo:
+        from .near import Tris
+        m = design.mesh(n)
+        memo["tris", n.shape_key] = Tris(m.positions, m.triangles)
+    return memo["tris", n.shape_key]
+
+
+def _gaps(design, k, poses, moved, corners, built, cross: bool = False, memo: dict | None = None) -> dict:
     """{(moving path, other path): [(q, mm)]} over the poses: every moving leaf against every leaf
     that stays and, with `cross` (a loop, whose links move against each other), against every moving
-    leaf on another link. Boxes first: a box gap is never more than the true gap, so a pair is measured exactly only
-    under 25 mm."""
+    leaf on another link. Boxes first: a box gap is never more than the true gap, so a pair is measured
+    only under 25 mm: exactly, or on its two tessellations where it is `_heavy`, and those read
+    27 mm for anything more."""
     import numpy as np
     from ..sim import kinematics as K
     from .geo import _dist
+    from .near import gap
+    memo = {} if memo is None else memo
+    reach = FINGER[1] + 2.0  # over 25 mm and over the 1 mm a gap must close by: all a finding asks of a wide pose
     mov = [p for p in corners if p in moved]
     sta = [p for p in corners if p not in moved]
     cross = [(a, b) for i, a in enumerate(mov) for b in mov[i + 1:] if k.link_of[a] != k.link_of[b]] if cross else []
@@ -308,12 +339,19 @@ def _gaps(design, k, poses, moved, corners, built, cross: bool = False) -> dict:
             return shp[i]
 
         for i, j in zip(ii[gm <= FINGER[1]], jj[gm <= FINGER[1]]):
-            b = sta[j]
-            if b not in sb:
-                sb[b] = design.world_shape(design.node(b)).wrapped
-            exact.setdefault((int(i), int(j)), {})[t] = _dist(moved_shape(int(i)), sb[b])
+            i, b = int(i), sta[j]
+            if _heavy(design, mov[i], b, memo):
+                d = gap(_tris(design, mov[i], memo), ws[i], _tris(design, b, memo), built[b], reach)
+            else:
+                if b not in sb:
+                    sb[b] = design.world_shape(design.node(b)).wrapped
+                d = _dist(moved_shape(i), sb[b])
+            exact.setdefault((i, int(j)), {})[t] = d
         for n in np.nonzero(gx <= FINGER[1])[0]:
-            exact.setdefault(("x", int(n)), {})[t] = _dist(moved_shape(int(ca[n])), moved_shape(int(cb[n])))
+            i, j = int(ca[n]), int(cb[n])
+            exact.setdefault(("x", int(n)), {})[t] = (
+                gap(_tris(design, mov[i], memo), ws[i], _tris(design, mov[j], memo), ws[j], reach)
+                if _heavy(design, mov[i], mov[j], memo) else _dist(moved_shape(i), moved_shape(j)))
     # a pair over 25 mm apart by its boxes at every pose is never a finding (one needs under 25 mm
     # somewhere): only pairs that come near are kept, in the order of the full walk
     gaps: dict = {}

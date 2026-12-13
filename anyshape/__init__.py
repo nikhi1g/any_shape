@@ -6,7 +6,7 @@ purchased items, real-world objects, joints and requirements. See `anyshape guid
 The authoring API loads on first use (PEP 562), so a command that never reads a design does not
 pay for importing it.
 """
-__version__ = "0.8.0"  # the one place it is written; tools/release moves it (docs/distribution.md)
+__version__ = "0.8.2"  # the one place it is written; tools/release moves it (docs/distribution.md)
 
 
 def __getattr__(name: str):

@@ -12,12 +12,12 @@ Nothing is hosted, and nothing is bought: it prepares the order, you place it.
 
 A Mac with Apple silicon and macOS 14 or later. Nothing else: the app carries all it runs.
 
-1. Download `AnyShape-0.8.0-macos-arm64.zip` from the [releases](https://github.com/nikhi1g/any_shape/releases) and double-click it.
+1. Download `AnyShape-0.8.2-macos-arm64.zip` from the [releases](https://github.com/nikhi1g/any_shape/releases) and double-click it.
 2. Move `AnyShape.app` to Applications.
 3. Open it, and choose Any Shape > Install Command Line Tool. It puts `anyshape` in `~/.local/bin` and says
    what to add if that folder is not on your PATH.
 
-Version 0.8.0 is signed by its developer and not yet notarized by Apple, so the first opening takes one step
+Version 0.8.2 is signed by its developer and not yet notarized by Apple, so the first opening takes one step
 more. macOS says "AnyShape" Not Opened, and that Apple could not verify it is free of malware. Choose Done (not
 Move to Trash), then System Settings > Privacy & Security > Open Anyway, and Open. It asks once.
 

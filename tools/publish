@@ -85,7 +85,10 @@ def gate(tree: Path, marks: dict, addresses=lambda rel: True) -> list[str]:
                 except (OSError, SyntaxError, ValueError):
                     bad.append(f"{rel}: a picture that cannot be read")
         bad += [f"{rel}: {what}" for what, rx in marks.items() if rx.search(data)]
-        if addresses(rel) and any(not EXAMPLE.search(m) for m in ADDRESS.findall(data)):
+        # Bytecode spells addresses by chance (a digit, an at sign, a dotted name): beside its source, the
+        # source's text is the check. No example of one is written here: this file is read by this gate too.
+        compiled = p.suffix == ".pyc" and p.parent.name == "__pycache__" and (p.parent.parent / f"{p.name.split('.')[0]}.py").is_file()
+        if addresses(rel) and not compiled and any(not EXAMPLE.search(m) for m in ADDRESS.findall(data)):
             bad.append(f"{rel}: an address that is no example")
     return bad
 

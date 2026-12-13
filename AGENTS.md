@@ -9,11 +9,11 @@ Needs a Mac with Apple silicon, macOS 14 or later and 1.5 GB of disk. No adminis
 
 ```
 cd "$(mktemp -d)"
-url=https://github.com/nikhi1g/any_shape/releases/download/v0.8.0
-curl -fLO "$url/AnyShape-0.8.0-macos-arm64.zip" -O "$url/AnyShape-0.8.0-macos-arm64.zip.sha256"
-shasum -a 256 -c AnyShape-0.8.0-macos-arm64.zip.sha256
+url=https://github.com/nikhi1g/any_shape/releases/download/v0.8.2
+curl -fLO "$url/AnyShape-0.8.2-macos-arm64.zip" -O "$url/AnyShape-0.8.2-macos-arm64.zip.sha256"
+shasum -a 256 -c AnyShape-0.8.2-macos-arm64.zip.sha256
 mkdir -p ~/Applications ~/.local/bin
-ditto -x -k AnyShape-0.8.0-macos-arm64.zip ~/Applications
+ditto -x -k AnyShape-0.8.2-macos-arm64.zip ~/Applications
 ~/Applications/AnyShape.app/Contents/MacOS/AnyShapeWindow --install-cli ~/.local/bin
 export PATH="$HOME/.local/bin:$PATH"
 anyshape --version
@@ -21,7 +21,7 @@ anyshape --version
 
 Stop if the checksum does not say OK. If `AnyShape.app` is already there, ask the person before replacing it.
 
-Version 0.8.0 is signed and not yet notarized by Apple. A copy fetched by `curl`, as above, opens without a question.
+Version 0.8.2 is signed and not yet notarized by Apple. A copy fetched by `curl`, as above, opens without a question.
 One that a browser downloaded is refused ("AnyShape" Not Opened) until
 `xattr -dr com.apple.quarantine PATH/AnyShape.app`: run that only on a zip whose checksum said OK.
 
